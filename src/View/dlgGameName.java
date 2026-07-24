@@ -19,11 +19,7 @@ public class dlgGameName extends javax.swing.JDialog {
     Game game = new Game();
     //queda en true solo si el usuario completo los datos y pulso PLAY
     private boolean confirmado = false;
-    //local vars/Atributs
-    //private Player player1;//redundancia
-    //private Player player2;
-//    Player plyOne = new Player();
-//    Player plyTwo = new Player();
+    
 
     /**
      * Creates new form MainPage
