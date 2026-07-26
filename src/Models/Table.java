@@ -11,15 +11,26 @@ import java.util.ArrayList;
  * @author byron
  */
 public class Table {
+
+    //cantidad maxima de letras del nombre del jugador que se muestran dentro
+    //de cada casilla al imprimir la matriz en la terminal
+    private static final int LARGO_NOMBRE = 8;
+
+    //ancho en caracteres de cada casilla impresa, para que las columnas
+    //queden alineadas aunque el texto incluya el nombre del jugador
+    private static final int ANCHO_CASILLA = 25;
+
     private ArrayList<Piece> pieces = new ArrayList<Piece>();
-    private int casillas[][] = new int[4][4];
 
     public Table() {
     }
 
     
 
-    public int[][] getCasillas() {
+    // Cambios matriz de fichas [se cambia el tipo de la matriz oculta de int[][] a Piece[][] para guardar la ficha real en cada casilla]
+    private Piece[][] casillas = new Piece[4][4];
+
+    public Piece[][] getCasillas() {
         return casillas;
     }
 
@@ -36,42 +47,40 @@ public class Table {
     // No se muestra directamente al usuario, se usa solo para la logica del
     // juego (guardar que jugador ocupo cada casilla para poder revisarla
     // luego, por ejemplo al verificar ganador o empate).
-    // 0 = casilla vacia, cualquier otro valor = identificador del jugador/ficha
-    // que quedo colocada ahi.
+    // null = casilla vacia, cualquier Piece = ficha que quedo colocada ahi.
     /**
-     * Coloca en la matriz oculta el valor de la ficha/jugador que ocupa una
-     * casilla especifica.
+     * Coloca en la matriz oculta la ficha que ocupa una casilla especifica.
      *
      * @param fila fila de la matriz (0 a 3)
      * @param columna columna de la matriz (0 a 3)
-     * @param idFicha identificador del jugador o ficha colocada
+     * @param ficha ficha colocada
      * @return true si se pudo colocar, false si la casilla ya estaba ocupada
      * o si la posicion no es valida
      */
-    public boolean colocarFicha(int fila, int columna, int idFicha) {
+    public boolean colocarFicha(int fila, int columna, Piece ficha) {
         if (fila < 0 || fila > 3 || columna < 0 || columna > 3) {
             return false;
         }
 
-        if (casillas[fila][columna] != 0) {
+        if (casillas[fila][columna] != null) {
             //la casilla ya fue ocupada anteriormente, no se sobreescribe
             return false;
         }
 
-        casillas[fila][columna] = idFicha;
+        casillas[fila][columna] = ficha;
         return true;
     }
 
     /**
-     * Devuelve el valor guardado en la matriz oculta para una casilla.
+     * Devuelve la ficha guardada en la matriz oculta para una casilla.
      *
      * @param fila fila de la matriz (0 a 3)
      * @param columna columna de la matriz (0 a 3)
-     * @return 0 si la casilla esta vacia, o el identificador guardado
+     * @return null si la casilla esta vacia, o la ficha guardada
      */
-    public int obtenerFicha(int fila, int columna) {
+    public Piece obtenerFicha(int fila, int columna) {
         if (fila < 0 || fila > 3 || columna < 0 || columna > 3) {
-            return 0;
+            return null;
         }
         return casillas[fila][columna];
     }
@@ -83,15 +92,122 @@ public class Table {
      * @return true si no quedan casillas vacias
      */
     public boolean estaCompleta() {
-        for (int[] filaCasillas : casillas) {
-            for (int valor : filaCasillas) {
-                if (valor == 0) {
+        for (Piece[] filaCasillas : casillas) {
+            for (Piece valor : filaCasillas) {
+                if (valor == null) {
                     return false;
                 }
             }
         }
         return true;
     }
+
+    /**
+     * Vacia las 16 casillas de la matriz oculta y deja las fichas del mazo como
+     * no usadas, para poder empezar una partida nueva sobre el mismo tablero.
+     */
+    public void limpiarCasillas() {
+
+        for (int fila = 0; fila < 4; fila++) {
+            for (int columna = 0; columna < 4; columna++) {
+                casillas[fila][columna] = null;
+            }
+        }
+
+        //las fichas vuelven a estar disponibles para elegirse
+        for (Piece ficha : pieces) {
+            ficha.setUsada(false);
+            ficha.setPlayerPlaced(null);
+        }
+    }
+
+    /**
+     * Imprime en la terminal el contenido actual de la matriz oculta, con sus
+     * filas y columnas. Sirve para comprobar que cada ficha se guarda en la
+     * posicion correcta cada vez que se coloca una en el tablero.
+     *
+     * Es un metodo de apoyo para pruebas, no forma parte de la interfaz
+     * grafica del juego.
+     */
+    public void mostrarMatriz() {
+
+        System.out.println();
+        System.out.println("=================== MATRIZ OCULTA 4x4 ===================");
+        System.out.println("Leyenda: Tamano-Color-Forma-Agujero-Jugador");
+        System.out.println("         Gr/Pe  Cy/Na  Cu/Ci  cA/sA   nombre j1 o j2");
+        System.out.println();
+
+        //encabezado con el numero de cada columna
+        System.out.print("        ");
+        for (int columna = 0; columna < 4; columna++) {
+            System.out.printf("%-" + ANCHO_CASILLA + "s", "Col " + columna);
+        }
+        System.out.println();
+
+        //una linea por cada fila de la matriz
+        for (int fila = 0; fila < 4; fila++) {
+            System.out.printf("Fila %d  ", fila);
+
+            for (int columna = 0; columna < 4; columna++) {
+                System.out.printf("%-" + ANCHO_CASILLA + "s", nombreCorto(casillas[fila][columna]));
+            }
+
+            System.out.println();
+        }
+
+        System.out.println("=========================================================");
+        System.out.println();
+    }
+
+    /**
+     * Arma un nombre corto de una ficha para poder mostrarla dentro de la
+     * matriz sin ocupar demasiado espacio en la terminal.
+     *
+     * @param ficha ficha a describir, puede ser null
+     * @return las iniciales de las cuatro caracteristicas, o "[vacia]" si la
+     * casilla no tiene ficha
+     */
+    private String nombreCorto(Piece ficha) {
+
+        if (ficha == null) {
+            return "[vacia]";
+        }
+
+        //las dos primeras letras alcanzan para distinguir cada caracteristica
+        //Grande/Pequeno -> Gr/Pe    Cyan/Naranja -> Cy/Na    Cuadrado/Circulo -> Cu/Ci
+        String abrevSize = ficha.getSize().substring(0, 2);
+        String abrevColor = ficha.getColor().substring(0, 2);
+        String abrevForma = ficha.getForma().substring(0, 2);
+        String abrevAgujero;
+
+        if (ficha.isAgujero()) {
+            abrevAgujero = "cA";//con agujero
+        } else {
+            abrevAgujero = "sA";//sin agujero
+        }
+
+        String caracteristicas = abrevSize + "-" + abrevColor + "-" + abrevForma
+                + "-" + abrevAgujero;
+
+        //si la ficha todavia no tiene jugador asignado se muestran solo las
+        //caracteristicas, para no provocar un error de referencia nula
+        if (ficha.getPlayerPlaced() == null) {
+            return caracteristicas;
+        }
+
+        //se recorta el nombre solo si es mas largo que el maximo permitido.
+        //Usar substring directamente romperia el programa con nombres cortos
+        //como "Al" (StringIndexOutOfBoundsException).
+        String nombreJugador = ficha.getPlayerPlaced().getName();
+
+        if (nombreJugador.length() > LARGO_NOMBRE) {
+            nombreJugador = nombreJugador.substring(0, LARGO_NOMBRE);
+        }
+
+        return caracteristicas + "-" + nombreJugador
+                + " j" + ficha.getPlayerPlaced().getNumPlayer();
+    }
     // === FIN CODIGO AGREGADO =========================
+    // Fin cambios matriz de fichas
 
 }

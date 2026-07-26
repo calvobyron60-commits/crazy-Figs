@@ -5,6 +5,9 @@
 package Utils;
 
 import Models.Game;
+// Cambios import Piece [se agrega el import para poder recibir la ficha real como parametro]
+import Models.Piece;
+// Fin cambios import Piece
 import View.frmMain;
 import java.awt.Component;
 import java.awt.Point;
@@ -13,6 +16,7 @@ import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
 // === INICIO CODIGO AGREGADO (Daniel - bloqueo del juego) ===
 import Exptions.NotStartedGame;
+import Exptions.PieceSelectedDifferentException;
 import javax.swing.JOptionPane;
 // === FIN CODIGO AGREGADO ===
 
@@ -22,20 +26,58 @@ import javax.swing.JOptionPane;
  */
 public class DragAndDropUtil {
 
+    // Cambios parametro Piece [se agrega el parametro "piece" para poder guardar la ficha real en la matriz oculta]
     public static void hacerFichaInteractiva(JLabel ficha, Component[] casillas,
-            int[] estadoTablero, int valorJugador, Game game, frmMain vista) {
+            int[] estadoTablero, int valorJugador, Game game, frmMain vista, Piece piece) {
+    // Fin cambios parametro Piece
         final Point puntoClic = new Point();
         final Point posicionInicial = new Point();
 
-        //Desactiva la ficha sin ponerla gris para que sea mas facil distinguir el color de las fichas
-        final boolean[] yaJugada = {false};
+        //Antes se usaba un arreglo local "yaJugada" para saber si la ficha ya
+        //estaba colocada, pero ese dato quedaba encerrado dentro del listener y
+        //no se podia reiniciar desde afuera. Ahora se consulta piece.isUsada(),
+        //que vive en el modelo y por lo tanto se puede limpiar al reiniciar.
 
         ficha.addMouseListener(new java.awt.event.MouseAdapter() {
+
+            /**
+             * FASE SELECCION. mouseClicked solo se dispara con un clic seco
+             * (apretar y soltar sin arrastrar), por eso se usa para que el
+             * rival elija la ficha sin que el gesto se confunda con el
+             * arrastre que sirve para colocarla.
+             */
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+
+                if (piece == null || piece.isUsada()) {
+                    return;
+                }
+
+                //el aviso de juego no iniciado ya lo muestra mousePressed
+                if (!game.isIniciado()) {
+                    return;
+                }
+
+                //si ya hay una ficha elegida no se puede elegir otra, primero
+                //hay que colocar la que indico el rival
+                if (game.getpSelected() != null) {
+                    return;
+                }
+
+                try {
+                    game.pieceSelected(piece);
+                    vista.SetTableTitleText();
+                } catch (PieceSelectedDifferentException e) {
+                    JOptionPane.showMessageDialog(vista, e.getMessage(),
+                            "No se puede elegir esa ficha", JOptionPane.WARNING_MESSAGE);
+                }
+            }
+
             @Override
             public void mousePressed(java.awt.event.MouseEvent evt) {
 
                 //Desactiva la ficha una vez colocada en el tablero
-                if (yaJugada[0]) {
+                if (piece == null || piece.isUsada()) {
                     return;
                 }
 
@@ -55,6 +97,22 @@ public class DragAndDropUtil {
                 }
                 // === FIN CODIGO AGREGADO ===
 
+                //FASE SELECCION: todavia no hay ficha elegida, asi que no se
+                //prepara ningun arrastre. La eleccion la resuelve mouseClicked.
+                if (game.getpSelected() == null) {
+                    return;
+                }
+
+                //FASE COLOCACION: solo se puede mover la ficha que eligio el
+                //rival. Se comparan referencias porque findPiece devuelve el
+                //objeto real de la lista, no una copia.
+                if (piece != game.getpSelected()) {
+                    JOptionPane.showMessageDialog(vista,
+                            "No se puede mover una ficha que no es la seleccionada por el rival",
+                            "Ficha incorrecta", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+
                 puntoClic.x = evt.getX();
                 puntoClic.y = evt.getY();
 
@@ -69,7 +127,7 @@ public class DragAndDropUtil {
             @Override
             public void mouseReleased(java.awt.event.MouseEvent evt) {
                 // Si ya fue colocada, ignoramos el evento de soltar
-                if (yaJugada[0]) {
+                if (piece == null || piece.isUsada()) {
                     return;
                 }
 
@@ -82,6 +140,13 @@ public class DragAndDropUtil {
                     return;
                 }
                 // === FIN CODIGO AGREGADO ===
+
+                //solo se procesa la colocacion de la ficha que eligio el rival.
+                //Si no hay ninguna elegida, o esta no es la elegida, se ignora
+                //el evento (asi el clic de seleccion no intenta colocar nada).
+                if (game.getpSelected() == null || piece != game.getpSelected()) {
+                    return;
+                }
 
                 boolean encajo = false;
 
@@ -118,25 +183,39 @@ public class DragAndDropUtil {
 
                         estadoTablero[i] = valorJugador;
 
-                        // === INICIO CODIGO AGREGADO  ===
-                        // Se traduce el indice plano de la casilla (0-15) a
-                        // fila/columna de la matriz oculta 4x4 y se guarda ahi
-                        // el valor del jugador que la ocupo.
+                        // Cambios matriz oculta con Piece [se guarda la ficha real (piece) en vez del entero de jugador]
                         int fila = i / 4;
                         int columna = i % 4;
-                        game.getTable().colocarFicha(fila, columna, valorJugador);
-                        // === FIN CODIGO AGREGADO ===
+                        //se asigna el jugador ANTES de meter la ficha en la
+                        //matriz, asi nunca queda una ficha guardada sin saber
+                        //quien la coloco. Ademas debe ir antes de pasarturno(),
+                        //porque despues getJugadorActual() ya seria el rival.
+                        piece.setPlayerPlaced(game.getJugadorActual());
+
+                        game.getTable().colocarFicha(fila, columna, piece);
+                        // Fin cambios matriz oculta con Piece
+
+                        //muestra la matriz oculta en la terminal para comprobar
+                        //que la ficha quedo guardada en la fila y columna correctas
+                        game.getTable().mostrarMatriz();
 
                         //Bloqueala ficha con nuestra variable para que mantenga sus colores reales
-                        yaJugada[0] = true;
+
+                        //la ficha queda marcada como usada para que no pueda
+                        //volver a elegirse en los turnos siguientes
+                        piece.setUsada(true);
+
+                        //se limpia la ficha elegida: vuelve la fase de seleccion
+                        //y el nuevo rival debera elegir la proxima ficha
+                        game.setpSelected(null);
 
                         encajo = true;
 
-                        if (encajo) {
-                            game.pasarturno();
-                            vista.SetTableTitleText();
-                        }
-                        
+                        //el turno cambia recien ahora, cuando la ficha ya quedo
+                        //colocada en el tablero
+                        game.pasarturno();
+                        vista.SetTableTitleText();
+
                         break;
                     }
                 }
@@ -154,8 +233,10 @@ public class DragAndDropUtil {
                 //Solo permite arrastrar si la ficha NO ha sido jugada
                 // === INICIO CODIGO AGREGADO  ===
                 // Ademas de no estar ya jugada, el juego debe estar iniciado
-                // (nombres ingresados) para poder arrastrar la ficha.
-                if (!yaJugada[0] && game.isIniciado()) {
+                // (nombres ingresados) y esta debe ser la ficha que eligio el
+                // rival, para que no se pueda arrastrar cualquier otra.
+                if (piece != null && !piece.isUsada() && game.isIniciado()
+                        && piece == game.getpSelected()) {
                 // === FIN CODIGO AGREGADO ===
                     // Arrastre fluido sin parpadeos usando coordenadas globales
                     Point posicionPantalla = evt.getLocationOnScreen();

@@ -5,9 +5,16 @@
 package View;
 
 import Models.Game;
+// Cambios importar clases del puente Piece [se agregan los imports necesarios para usar findPiece]
+import Models.Piece;
+import Models.Player;
+import Exptions.PieceNoFindException;
+// Fin cambios importar clases del puente Piece
 import Utils.DragAndDropUtil;
 import java.awt.Component;
+import java.awt.Rectangle;
 import javax.swing.ImageIcon;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 
 /**
@@ -22,6 +29,11 @@ public class frmMain extends javax.swing.JFrame {
     private Game game = new Game();
     private final Component[] Panels = new Component[16];
     private final int[] tableroStatus = new int[16];
+
+    //las 16 fichas de la bandeja y la posicion que tenian al abrir la ventana.
+    //Se guardan para poder devolverlas a su lugar cuando se reinicie la partida.
+    private final JLabel[] Fichas = new JLabel[16];
+    private final Rectangle[] posicionesOriginales = new Rectangle[16];
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(frmMain.class.getName());
 
@@ -49,30 +61,63 @@ public class frmMain extends javax.swing.JFrame {
         Panels[14] = PnlTable4C;
         Panels[15] = PnlTable4D;
 
+        game.crearFichas();
+// Cambios puente JLabel-Piece [cada llamada ahora busca su ficha real con findPiece y la pasa a hacerFichaInteractiva]
 // Círculos naranjas
-        DragAndDropUtil.hacerFichaInteractiva(LblCircleOrangeSmallHollow, Panels, tableroStatus, 1, game, this);
-        DragAndDropUtil.hacerFichaInteractiva(LblCircleOrangeBigHollow, Panels, tableroStatus, 1, game, this);
-        DragAndDropUtil.hacerFichaInteractiva(LblCircleOrangeSmallSolid, Panels, tableroStatus, 1, game, this);
-        DragAndDropUtil.hacerFichaInteractiva(LblCircleOrangeBigSolid, Panels, tableroStatus, 1, game, this);
+        DragAndDropUtil.hacerFichaInteractiva(LblCircleOrangeSmallHollow, Panels, tableroStatus, 1, game, this, buscarPiezaSegura("Pequeno", "Naranja", "Circulo", true));
+        DragAndDropUtil.hacerFichaInteractiva(LblCircleOrangeBigHollow, Panels, tableroStatus, 1, game, this, buscarPiezaSegura("Grande", "Naranja", "Circulo", true));
+        DragAndDropUtil.hacerFichaInteractiva(LblCircleOrangeSmallSolid, Panels, tableroStatus, 1, game, this, buscarPiezaSegura("Pequeno", "Naranja", "Circulo", false));
+        DragAndDropUtil.hacerFichaInteractiva(LblCircleOrangeBigSolid, Panels, tableroStatus, 1, game, this, buscarPiezaSegura("Grande", "Naranja", "Circulo", false));
 
 // Cuadrados naranjas
-        DragAndDropUtil.hacerFichaInteractiva(LblSquareOrangeSmallHollow, Panels, tableroStatus, 1, game, this);
-        DragAndDropUtil.hacerFichaInteractiva(LblSquareOrangeBigHollow, Panels, tableroStatus, 1, game, this);
-        DragAndDropUtil.hacerFichaInteractiva(LblSquareOrangeSmallSolid, Panels, tableroStatus, 1, game, this);
-        DragAndDropUtil.hacerFichaInteractiva(LblSquareOrangeBigSolid, Panels, tableroStatus, 1, game, this);
+        DragAndDropUtil.hacerFichaInteractiva(LblSquareOrangeSmallHollow, Panels, tableroStatus, 1, game, this, buscarPiezaSegura("Pequeno", "Naranja", "Cuadrado", true));
+        DragAndDropUtil.hacerFichaInteractiva(LblSquareOrangeBigHollow, Panels, tableroStatus, 1, game, this, buscarPiezaSegura("Grande", "Naranja", "Cuadrado", true));
+        DragAndDropUtil.hacerFichaInteractiva(LblSquareOrangeSmallSolid, Panels, tableroStatus, 1, game, this, buscarPiezaSegura("Pequeno", "Naranja", "Cuadrado", false));
+        DragAndDropUtil.hacerFichaInteractiva(LblSquareOrangeBigSolid, Panels, tableroStatus, 1, game, this, buscarPiezaSegura("Grande", "Naranja", "Cuadrado", false));
 
 // Círculos cyan
-        DragAndDropUtil.hacerFichaInteractiva(LblCircleCyanSmallHollow, Panels, tableroStatus, 1, game, this);
-        DragAndDropUtil.hacerFichaInteractiva(LblCircleCyanBigHollow, Panels, tableroStatus, 1, game, this);
-        DragAndDropUtil.hacerFichaInteractiva(LblCircleCyanSmallSolid, Panels, tableroStatus, 1, game, this);
-        DragAndDropUtil.hacerFichaInteractiva(LblCircleCyanBigSolid, Panels, tableroStatus, 1, game, this);
+        DragAndDropUtil.hacerFichaInteractiva(LblCircleCyanSmallHollow, Panels, tableroStatus, 1, game, this, buscarPiezaSegura("Pequeno", "Cyan", "Circulo", true));
+        DragAndDropUtil.hacerFichaInteractiva(LblCircleCyanBigHollow, Panels, tableroStatus, 1, game, this, buscarPiezaSegura("Grande", "Cyan", "Circulo", true));
+        DragAndDropUtil.hacerFichaInteractiva(LblCircleCyanSmallSolid, Panels, tableroStatus, 1, game, this, buscarPiezaSegura("Pequeno", "Cyan", "Circulo", false));
+        DragAndDropUtil.hacerFichaInteractiva(LblCircleCyanBigSolid, Panels, tableroStatus, 1, game, this, buscarPiezaSegura("Grande", "Cyan", "Circulo", false));
 
 // Cuadrados cyan
-        DragAndDropUtil.hacerFichaInteractiva(LblSquareCyanSmallHollow, Panels, tableroStatus, 1, game, this);
-        DragAndDropUtil.hacerFichaInteractiva(LblSquareCyanBigHollow, Panels, tableroStatus, 1, game, this);
-        DragAndDropUtil.hacerFichaInteractiva(LblSquareCyanSmallSolid, Panels, tableroStatus, 1, game, this);
-        DragAndDropUtil.hacerFichaInteractiva(LblSquareCyanBigSolid, Panels, tableroStatus, 1, game, this);
+        DragAndDropUtil.hacerFichaInteractiva(LblSquareCyanSmallHollow, Panels, tableroStatus, 1, game, this, buscarPiezaSegura("Pequeno", "Cyan", "Cuadrado", true));
+        DragAndDropUtil.hacerFichaInteractiva(LblSquareCyanBigHollow, Panels, tableroStatus, 1, game, this, buscarPiezaSegura("Grande", "Cyan", "Cuadrado", true));
+        DragAndDropUtil.hacerFichaInteractiva(LblSquareCyanSmallSolid, Panels, tableroStatus, 1, game, this, buscarPiezaSegura("Pequeno", "Cyan", "Cuadrado", false));
+        DragAndDropUtil.hacerFichaInteractiva(LblSquareCyanBigSolid, Panels, tableroStatus, 1, game, this, buscarPiezaSegura("Grande", "Cyan", "Cuadrado", false));
+// Fin cambios puente JLabel-Piece
 
+        guardarFichasYPosiciones();
+    }
+
+    /**
+     * Guarda las 16 fichas de la bandeja junto con la posicion y el tamano que
+     * tienen al abrir la ventana. Esas posiciones son las que se usan para
+     * devolver cada ficha a su lugar cuando se reinicia la partida.
+     */
+    private void guardarFichasYPosiciones() {
+
+        Fichas[0] = LblCircleOrangeSmallHollow;
+        Fichas[1] = LblCircleOrangeBigHollow;
+        Fichas[2] = LblCircleOrangeSmallSolid;
+        Fichas[3] = LblCircleOrangeBigSolid;
+        Fichas[4] = LblSquareOrangeSmallHollow;
+        Fichas[5] = LblSquareOrangeBigHollow;
+        Fichas[6] = LblSquareOrangeSmallSolid;
+        Fichas[7] = LblSquareOrangeBigSolid;
+        Fichas[8] = LblCircleCyanSmallHollow;
+        Fichas[9] = LblCircleCyanBigHollow;
+        Fichas[10] = LblCircleCyanSmallSolid;
+        Fichas[11] = LblCircleCyanBigSolid;
+        Fichas[12] = LblSquareCyanSmallHollow;
+        Fichas[13] = LblSquareCyanBigHollow;
+        Fichas[14] = LblSquareCyanSmallSolid;
+        Fichas[15] = LblSquareCyanBigSolid;
+
+        for (int i = 0; i < Fichas.length; i++) {
+            posicionesOriginales[i] = Fichas[i].getBounds();
+        }
     }
 
     public frmMain(Game game) {
@@ -144,6 +189,8 @@ public class frmMain extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        jPanel1.setBackground(new java.awt.Color(7, 3, 0));
+
         jTextArea1.setColumns(20);
         jTextArea1.setRows(5);
         jTextArea1.setText("Seleccione en el tablero la casilla donde desea colocar la ficha \nindiada por su oponente.");
@@ -153,6 +200,7 @@ public class frmMain extends javax.swing.JFrame {
         BtnSalir.setText("Salir");
         BtnSalir.addActionListener(this::BtnSalirActionPerformed);
 
+        lblFiguresText.setBackground(new java.awt.Color(35, 8, 0));
         lblFiguresText.setFont(new java.awt.Font("CaskaydiaCove NF", 0, 14)); // NOI18N
         lblFiguresText.setText("Name Player");
 
@@ -166,54 +214,54 @@ public class frmMain extends javax.swing.JFrame {
         jPanel4.add(LblFiguresTbl, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 539, -1, -1));
 
         LblCircleOrangeSmallHollow.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/HoleCircle.png"))); // NOI18N
-        jPanel4.add(LblCircleOrangeSmallHollow, new org.netbeans.lib.awtextra.AbsoluteConstraints(915, 22, 66, -1));
+        jPanel4.add(LblCircleOrangeSmallHollow, new org.netbeans.lib.awtextra.AbsoluteConstraints(1060, 30, 66, -1));
 
         LblCircleCyanBigHollow.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/HoleCircleBigNColor.png"))); // NOI18N
-        jPanel4.add(LblCircleCyanBigHollow, new org.netbeans.lib.awtextra.AbsoluteConstraints(778, 102, 97, -1));
+        jPanel4.add(LblCircleCyanBigHollow, new org.netbeans.lib.awtextra.AbsoluteConstraints(930, 110, 97, -1));
 
         LblCircleOrangeBigSolid.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/PlaneCircleBig.png"))); // NOI18N
-        jPanel4.add(LblCircleOrangeBigSolid, new org.netbeans.lib.awtextra.AbsoluteConstraints(905, 320, 85, -1));
+        jPanel4.add(LblCircleOrangeBigSolid, new org.netbeans.lib.awtextra.AbsoluteConstraints(1050, 320, 85, -1));
 
         LblCircleCyanSmallSolid.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/PlaneCircleColor.png"))); // NOI18N
-        jPanel4.add(LblCircleCyanSmallSolid, new org.netbeans.lib.awtextra.AbsoluteConstraints(791, 242, -1, -1));
+        jPanel4.add(LblCircleCyanSmallSolid, new org.netbeans.lib.awtextra.AbsoluteConstraints(940, 250, -1, -1));
 
         LblCircleOrangeSmallSolid.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/PlaneCircle.png"))); // NOI18N
-        jPanel4.add(LblCircleOrangeSmallSolid, new org.netbeans.lib.awtextra.AbsoluteConstraints(915, 232, -1, -1));
+        jPanel4.add(LblCircleOrangeSmallSolid, new org.netbeans.lib.awtextra.AbsoluteConstraints(1060, 240, -1, -1));
 
         LblCircleOrangeBigHollow.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/HoleCricleBig.png"))); // NOI18N
-        jPanel4.add(LblCircleOrangeBigHollow, new org.netbeans.lib.awtextra.AbsoluteConstraints(905, 110, -1, -1));
+        jPanel4.add(LblCircleOrangeBigHollow, new org.netbeans.lib.awtextra.AbsoluteConstraints(1050, 110, -1, -1));
 
         LblSquareOrangeBigHollow.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/HoleFrameBig.png"))); // NOI18N
-        jPanel4.add(LblSquareOrangeBigHollow, new org.netbeans.lib.awtextra.AbsoluteConstraints(905, 431, -1, -1));
+        jPanel4.add(LblSquareOrangeBigHollow, new org.netbeans.lib.awtextra.AbsoluteConstraints(1050, 430, -1, -1));
 
         LblSquareOrangeSmallHollow.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/HoleFrame.png"))); // NOI18N
-        jPanel4.add(LblSquareOrangeSmallHollow, new org.netbeans.lib.awtextra.AbsoluteConstraints(916, 549, -1, -1));
+        jPanel4.add(LblSquareOrangeSmallHollow, new org.netbeans.lib.awtextra.AbsoluteConstraints(1070, 550, -1, -1));
 
         LblCircleCyanBigSolid.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/PlaneCircleBigNColor.png"))); // NOI18N
-        jPanel4.add(LblCircleCyanBigSolid, new org.netbeans.lib.awtextra.AbsoluteConstraints(778, 333, -1, -1));
+        jPanel4.add(LblCircleCyanBigSolid, new org.netbeans.lib.awtextra.AbsoluteConstraints(930, 340, -1, -1));
 
         LblCircleCyanSmallHollow.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/HoleCircleColor.png"))); // NOI18N
-        jPanel4.add(LblCircleCyanSmallHollow, new org.netbeans.lib.awtextra.AbsoluteConstraints(794, 22, 63, -1));
+        jPanel4.add(LblCircleCyanSmallHollow, new org.netbeans.lib.awtextra.AbsoluteConstraints(940, 30, 63, -1));
 
         LblSquareOrangeSmallSolid.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/PlaneFrame.png"))); // NOI18N
-        jPanel4.add(LblSquareOrangeSmallSolid, new org.netbeans.lib.awtextra.AbsoluteConstraints(652, 16, -1, -1));
+        jPanel4.add(LblSquareOrangeSmallSolid, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 20, -1, -1));
 
         LblSquareCyanSmallHollow.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/HoleFrameColor .png"))); // NOI18N
-        jPanel4.add(LblSquareCyanSmallHollow, new org.netbeans.lib.awtextra.AbsoluteConstraints(789, 549, -1, -1));
+        jPanel4.add(LblSquareCyanSmallHollow, new org.netbeans.lib.awtextra.AbsoluteConstraints(940, 550, -1, -1));
 
         LblSquareOrangeBigSolid.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/PlaneFrameBig.png"))); // NOI18N
-        jPanel4.add(LblSquareOrangeBigSolid, new org.netbeans.lib.awtextra.AbsoluteConstraints(637, 117, -1, -1));
+        jPanel4.add(LblSquareOrangeBigSolid, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 120, -1, -1));
 
         LblSquareCyanBigSolid.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/PlaneFrameColorBig.png"))); // NOI18N
-        jPanel4.add(LblSquareCyanBigSolid, new org.netbeans.lib.awtextra.AbsoluteConstraints(637, 323, -1, -1));
+        jPanel4.add(LblSquareCyanBigSolid, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 330, -1, -1));
 
         LblSquareCyanBigHollow.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/HoleFrameBigNColor.png"))); // NOI18N
-        jPanel4.add(LblSquareCyanBigHollow, new org.netbeans.lib.awtextra.AbsoluteConstraints(778, 431, -1, -1));
+        jPanel4.add(LblSquareCyanBigHollow, new org.netbeans.lib.awtextra.AbsoluteConstraints(930, 430, -1, -1));
 
         LblSquareCyanSmallSolid.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/PlaneFrameColor.png"))); // NOI18N
-        jPanel4.add(LblSquareCyanSmallSolid, new org.netbeans.lib.awtextra.AbsoluteConstraints(652, 233, -1, -1));
+        jPanel4.add(LblSquareCyanSmallSolid, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 240, -1, -1));
 
-        PnlTable1A.setBackground(new java.awt.Color(255, 255, 0));
+        PnlTable1A.setBackground(new java.awt.Color(0, 51, 51));
 
         javax.swing.GroupLayout PnlTable1ALayout = new javax.swing.GroupLayout(PnlTable1A);
         PnlTable1A.setLayout(PnlTable1ALayout);
@@ -228,7 +276,7 @@ public class frmMain extends javax.swing.JFrame {
 
         jPanel4.add(PnlTable1A, new org.netbeans.lib.awtextra.AbsoluteConstraints(75, 16, -1, -1));
 
-        PnlTable1B.setBackground(new java.awt.Color(255, 255, 0));
+        PnlTable1B.setBackground(new java.awt.Color(0, 51, 51));
 
         javax.swing.GroupLayout PnlTable1BLayout = new javax.swing.GroupLayout(PnlTable1B);
         PnlTable1B.setLayout(PnlTable1BLayout);
@@ -243,7 +291,7 @@ public class frmMain extends javax.swing.JFrame {
 
         jPanel4.add(PnlTable1B, new org.netbeans.lib.awtextra.AbsoluteConstraints(187, 16, -1, -1));
 
-        PnlTable1C.setBackground(new java.awt.Color(255, 255, 0));
+        PnlTable1C.setBackground(new java.awt.Color(0, 51, 51));
 
         javax.swing.GroupLayout PnlTable1CLayout = new javax.swing.GroupLayout(PnlTable1C);
         PnlTable1C.setLayout(PnlTable1CLayout);
@@ -258,7 +306,7 @@ public class frmMain extends javax.swing.JFrame {
 
         jPanel4.add(PnlTable1C, new org.netbeans.lib.awtextra.AbsoluteConstraints(299, 16, -1, -1));
 
-        PnlTable1D.setBackground(new java.awt.Color(255, 255, 0));
+        PnlTable1D.setBackground(new java.awt.Color(0, 51, 51));
 
         javax.swing.GroupLayout PnlTable1DLayout = new javax.swing.GroupLayout(PnlTable1D);
         PnlTable1D.setLayout(PnlTable1DLayout);
@@ -273,7 +321,7 @@ public class frmMain extends javax.swing.JFrame {
 
         jPanel4.add(PnlTable1D, new org.netbeans.lib.awtextra.AbsoluteConstraints(411, 16, -1, -1));
 
-        PnlTable2A.setBackground(new java.awt.Color(255, 255, 0));
+        PnlTable2A.setBackground(new java.awt.Color(0, 51, 51));
 
         javax.swing.GroupLayout PnlTable2ALayout = new javax.swing.GroupLayout(PnlTable2A);
         PnlTable2A.setLayout(PnlTable2ALayout);
@@ -288,7 +336,7 @@ public class frmMain extends javax.swing.JFrame {
 
         jPanel4.add(PnlTable2A, new org.netbeans.lib.awtextra.AbsoluteConstraints(75, 128, -1, -1));
 
-        PnlTable2B.setBackground(new java.awt.Color(255, 255, 0));
+        PnlTable2B.setBackground(new java.awt.Color(0, 51, 51));
 
         javax.swing.GroupLayout PnlTable2BLayout = new javax.swing.GroupLayout(PnlTable2B);
         PnlTable2B.setLayout(PnlTable2BLayout);
@@ -303,7 +351,7 @@ public class frmMain extends javax.swing.JFrame {
 
         jPanel4.add(PnlTable2B, new org.netbeans.lib.awtextra.AbsoluteConstraints(187, 128, -1, -1));
 
-        PnlTable2C.setBackground(new java.awt.Color(255, 255, 0));
+        PnlTable2C.setBackground(new java.awt.Color(0, 51, 51));
 
         javax.swing.GroupLayout PnlTable2CLayout = new javax.swing.GroupLayout(PnlTable2C);
         PnlTable2C.setLayout(PnlTable2CLayout);
@@ -318,7 +366,7 @@ public class frmMain extends javax.swing.JFrame {
 
         jPanel4.add(PnlTable2C, new org.netbeans.lib.awtextra.AbsoluteConstraints(299, 128, -1, -1));
 
-        PnlTable2D.setBackground(new java.awt.Color(255, 255, 0));
+        PnlTable2D.setBackground(new java.awt.Color(0, 51, 51));
 
         javax.swing.GroupLayout PnlTable2DLayout = new javax.swing.GroupLayout(PnlTable2D);
         PnlTable2D.setLayout(PnlTable2DLayout);
@@ -333,7 +381,7 @@ public class frmMain extends javax.swing.JFrame {
 
         jPanel4.add(PnlTable2D, new org.netbeans.lib.awtextra.AbsoluteConstraints(411, 128, -1, -1));
 
-        PnlTable3A.setBackground(new java.awt.Color(255, 255, 0));
+        PnlTable3A.setBackground(new java.awt.Color(0, 51, 51));
 
         javax.swing.GroupLayout PnlTable3ALayout = new javax.swing.GroupLayout(PnlTable3A);
         PnlTable3A.setLayout(PnlTable3ALayout);
@@ -348,7 +396,7 @@ public class frmMain extends javax.swing.JFrame {
 
         jPanel4.add(PnlTable3A, new org.netbeans.lib.awtextra.AbsoluteConstraints(75, 240, -1, -1));
 
-        PnlTable4A.setBackground(new java.awt.Color(255, 255, 0));
+        PnlTable4A.setBackground(new java.awt.Color(0, 51, 51));
 
         javax.swing.GroupLayout PnlTable4ALayout = new javax.swing.GroupLayout(PnlTable4A);
         PnlTable4A.setLayout(PnlTable4ALayout);
@@ -363,7 +411,7 @@ public class frmMain extends javax.swing.JFrame {
 
         jPanel4.add(PnlTable4A, new org.netbeans.lib.awtextra.AbsoluteConstraints(75, 352, -1, -1));
 
-        PnlTable3B.setBackground(new java.awt.Color(255, 255, 0));
+        PnlTable3B.setBackground(new java.awt.Color(0, 51, 51));
 
         javax.swing.GroupLayout PnlTable3BLayout = new javax.swing.GroupLayout(PnlTable3B);
         PnlTable3B.setLayout(PnlTable3BLayout);
@@ -378,7 +426,7 @@ public class frmMain extends javax.swing.JFrame {
 
         jPanel4.add(PnlTable3B, new org.netbeans.lib.awtextra.AbsoluteConstraints(187, 240, -1, -1));
 
-        PnlTable3C.setBackground(new java.awt.Color(255, 255, 0));
+        PnlTable3C.setBackground(new java.awt.Color(0, 51, 51));
 
         javax.swing.GroupLayout PnlTable3CLayout = new javax.swing.GroupLayout(PnlTable3C);
         PnlTable3C.setLayout(PnlTable3CLayout);
@@ -393,7 +441,7 @@ public class frmMain extends javax.swing.JFrame {
 
         jPanel4.add(PnlTable3C, new org.netbeans.lib.awtextra.AbsoluteConstraints(299, 240, -1, -1));
 
-        PnlTable3D.setBackground(new java.awt.Color(255, 255, 0));
+        PnlTable3D.setBackground(new java.awt.Color(0, 51, 51));
 
         javax.swing.GroupLayout PnlTable3DLayout = new javax.swing.GroupLayout(PnlTable3D);
         PnlTable3D.setLayout(PnlTable3DLayout);
@@ -408,7 +456,7 @@ public class frmMain extends javax.swing.JFrame {
 
         jPanel4.add(PnlTable3D, new org.netbeans.lib.awtextra.AbsoluteConstraints(411, 240, -1, -1));
 
-        PnlTable4B.setBackground(new java.awt.Color(255, 255, 0));
+        PnlTable4B.setBackground(new java.awt.Color(0, 51, 51));
 
         javax.swing.GroupLayout PnlTable4BLayout = new javax.swing.GroupLayout(PnlTable4B);
         PnlTable4B.setLayout(PnlTable4BLayout);
@@ -423,7 +471,7 @@ public class frmMain extends javax.swing.JFrame {
 
         jPanel4.add(PnlTable4B, new org.netbeans.lib.awtextra.AbsoluteConstraints(187, 352, -1, -1));
 
-        PnlTable4C.setBackground(new java.awt.Color(255, 255, 0));
+        PnlTable4C.setBackground(new java.awt.Color(0, 51, 51));
 
         javax.swing.GroupLayout PnlTable4CLayout = new javax.swing.GroupLayout(PnlTable4C);
         PnlTable4C.setLayout(PnlTable4CLayout);
@@ -438,7 +486,7 @@ public class frmMain extends javax.swing.JFrame {
 
         jPanel4.add(PnlTable4C, new org.netbeans.lib.awtextra.AbsoluteConstraints(299, 352, -1, -1));
 
-        PnlTable4D.setBackground(new java.awt.Color(255, 255, 0));
+        PnlTable4D.setBackground(new java.awt.Color(0, 51, 51));
 
         javax.swing.GroupLayout PnlTable4DLayout = new javax.swing.GroupLayout(PnlTable4D);
         PnlTable4D.setLayout(PnlTable4DLayout);
@@ -463,14 +511,15 @@ public class frmMain extends javax.swing.JFrame {
                         .addGap(30, 30, 30)
                         .addComponent(lblTableText, javax.swing.GroupLayout.PREFERRED_SIZE, 395, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(135, 135, 135)
-                        .addComponent(lblFiguresText, javax.swing.GroupLayout.PREFERRED_SIZE, 335, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(40, 40, 40)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 586, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(114, 114, 114)
-                        .addComponent(BtnSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(lblFiguresText, javax.swing.GroupLayout.PREFERRED_SIZE, 571, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 1162, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(46, 46, 46)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 586, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(BtnSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(100, 100, 100))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -484,12 +533,11 @@ public class frmMain extends javax.swing.JFrame {
                         .addComponent(lblFiguresText, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(18, 18, 18)
                 .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(20, 20, 20)
+                .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(14, 14, 14)
-                        .addComponent(BtnSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addComponent(BtnSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(16, 16, 16))
         );
 
         jMenu1.setText("Juego");
@@ -499,9 +547,11 @@ public class frmMain extends javax.swing.JFrame {
         jMenu1.add(mntIniciar);
 
         mntReiniciar.setText("Reiniciar");
+        mntReiniciar.addActionListener(this::mntReiniciarActionPerformed);
         jMenu1.add(mntReiniciar);
 
         mntAbortar.setText("Abortar");
+        mntAbortar.addActionListener(this::mntAbortarActionPerformed);
         jMenu1.add(mntAbortar);
 
         mntUltimoGanador.setText("Ultimo Ganador");
@@ -570,9 +620,149 @@ public class frmMain extends javax.swing.JFrame {
             // desbloquea el tablero para permitir colocar fichas.
             game.setIniciado(true);
             // === FIN CODIGO AGREGADO ===
+            //las 16 fichas ya se crearon en el constructor, antes de asociar
+            //cada JLabel con su Piece. Volver a llamar crearFichas() aqui
+            //agregaria 16 fichas repetidas a la lista.
+            // Fin cambios generar fichas
             SetTableTitleText();
         }
     }//GEN-LAST:event_mntIniciarActionPerformed
+
+    /**
+     * Reinicia la partida en curso: vacia la matriz oculta, libera las 16
+     * fichas, las devuelve a su posicion original en la bandeja, pone los
+     * puntos en cero y sortea de nuevo quien empieza. Los nombres de los
+     * jugadores se mantienen, por eso no vuelve a pedirlos.
+     */
+    public void reiniciarJuego() {
+
+        //no tiene sentido reiniciar algo que todavia no empezo
+        if (!game.isIniciado()) {
+            JOptionPane.showMessageDialog(this,
+                    "Debe iniciar una partida antes de poder reiniciarla.",
+                    "Reiniciar", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        //se pide confirmacion porque se pierde el avance de la partida actual
+        int respuesta = JOptionPane.showConfirmDialog(this,
+                "Se perdera la partida actual. Desea reiniciar?",
+                "Reiniciar", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+
+        if (respuesta != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        //1. se deja el tablero y las fichas como al empezar
+        limpiarTablero();
+
+        //2. los puntos de la partida vuelven a cero
+        game.getPlayers()[0].setPuntos(0);
+        game.getPlayers()[1].setPuntos(0);
+
+        //3. se sortea otra vez quien tiene el primer turno
+        if (game.ranPlayer() == 1) {
+            game.getPlayers()[0].setTurno(true);
+            game.getPlayers()[1].setTurno(false);
+        } else {
+            game.getPlayers()[0].setTurno(false);
+            game.getPlayers()[1].setTurno(true);
+        }
+
+        //4. el tablero queda habilitado para la nueva partida
+        game.setIniciado(true);
+
+        SetTableTitleText();
+    }
+
+    /**
+     * Aborta la partida en curso y deja la aplicacion igual que al abrirla: sin
+     * jugadores, sin fichas colocadas y con el tablero bloqueado hasta que se
+     * vuelva a usar la opcion Iniciar. A diferencia de Reiniciar, aqui tambien
+     * se pierden los nombres de los jugadores.
+     */
+    public void abortarJuego() {
+
+        //no tiene sentido abortar una partida que nunca empezo
+        if (!game.isIniciado()) {
+            JOptionPane.showMessageDialog(this,
+                    "No hay ninguna partida en curso para abortar.",
+                    "Abortar", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        //se pide confirmacion porque se pierde todo, incluidos los nombres
+        int respuesta = JOptionPane.showConfirmDialog(this,
+                "Se perdera la partida completa, incluidos los nombres de los "
+                + "jugadores. Desea abortar?",
+                "Abortar", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+
+        if (respuesta != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        //1. se deja el tablero y las fichas como al empezar
+        limpiarTablero();
+
+        //2. los dos jugadores vuelven a su estado inicial: sin nombre, sin
+        //numero, sin turno y sin puntos
+        for (Player jugador : game.getPlayers()) {
+            jugador.setName("");
+            jugador.setNumPlayer(null);
+            jugador.setTurno(false);
+            jugador.setPuntos(0);
+        }
+
+        //3. el tablero queda bloqueado hasta que se use Juego > Iniciar
+        game.setIniciado(false);
+
+        //4. los textos vuelven al estado inicial. No se puede usar
+        //SetTableTitleText() porque ese metodo lee el nombre y el numero de los
+        //jugadores, que en este momento estan vacios.
+        lblTableText.setText("Sin partida en curso");
+        lblFiguresText.setText("Use el menu Juego > Iniciar para comenzar una partida");
+
+        JOptionPane.showMessageDialog(this,
+                "La partida fue abortada. Puede iniciar una nueva desde el menu Juego.",
+                "Abortar", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    /**
+     * Deja el tablero como al comenzar una partida: vacia la matriz oculta,
+     * libera las 16 fichas, borra la ficha elegida y devuelve cada ficha a la
+     * posicion que tenia en la bandeja al abrir la ventana.
+     *
+     * Lo usan tanto Reiniciar como Abortar, para no repetir el mismo codigo en
+     * los dos metodos.
+     */
+    private void limpiarTablero() {
+
+        //modelo: se vacian las 16 casillas y las fichas quedan sin usar
+        game.getTable().limpiarCasillas();
+
+        //no queda ninguna ficha pendiente de colocar
+        game.setpSelected(null);
+
+        //se libera el control visual de las casillas del tablero
+        for (int i = 0; i < tableroStatus.length; i++) {
+            tableroStatus[i] = 0;
+        }
+
+        //cada ficha vuelve a la posicion que tenia al abrir la ventana.
+        //Se usa remove + add con AbsoluteConstraints porque el AbsoluteLayout
+        //guarda la posicion de cada componente y hay que reemplazarla.
+        for (int i = 0; i < Fichas.length; i++) {
+            java.awt.Container contenedor = Fichas[i].getParent();
+            Rectangle original = posicionesOriginales[i];
+
+            contenedor.remove(Fichas[i]);
+            contenedor.add(Fichas[i], new org.netbeans.lib.awtextra.AbsoluteConstraints(
+                    original.x, original.y, original.width, original.height));
+
+            contenedor.revalidate();
+            contenedor.repaint();
+        }
+    }
 
     private void mntUltimoGanadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mntUltimoGanadorActionPerformed
 
@@ -580,11 +770,19 @@ public class frmMain extends javax.swing.JFrame {
             ImageIcon icon1 = new ImageIcon(getClass().getResource("/img/iconLastWinner.png"));
             String lastWinner = game.getPlayers()[0].getName(); // esta en prueba todavia
             JOptionPane.showMessageDialog(this, "El ultimo Ganador fue " + lastWinner, "Ultimo Ganador", JOptionPane.INFORMATION_MESSAGE, icon1);
-        }else{
-        JOptionPane.showMessageDialog(this, "todavia no hay Ganador Registrado, Debe Ganadar alguien para quedar registrado");
+        } else {
+            JOptionPane.showMessageDialog(this, "todavia no hay Ganador Registrado, Debe Ganadar alguien para quedar registrado");
         }
 
     }//GEN-LAST:event_mntUltimoGanadorActionPerformed
+
+    private void mntReiniciarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mntReiniciarActionPerformed
+        reiniciarJuego();
+    }//GEN-LAST:event_mntReiniciarActionPerformed
+
+    private void mntAbortarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mntAbortarActionPerformed
+      abortarJuego();
+    }//GEN-LAST:event_mntAbortarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -601,14 +799,34 @@ public class frmMain extends javax.swing.JFrame {
         });
     }
 
+    // Cambios metodo buscarPiezaSegura [envuelve game.findPiece() para que las 16 llamadas del constructor no se detengan si aun no hay piezas creadas]
+    private Piece buscarPiezaSegura(String size, String color, String forma, boolean agujero) {
+        try {
+            return game.findPiece(size, color, forma, agujero);
+        } catch (PieceNoFindException e) {
+            return null;
+        }
+    }
+    // Fin cambios metodo buscarPiezaSegura
+
+    /**
+     * Actualiza los textos de la pantalla segun la fase del juego: si todavia
+     * no hay ficha elegida le pide al rival que elija una, y si ya hay una
+     * elegida le indica al jugador en turno que la coloque en el tablero.
+     */
     public void SetTableTitleText() {
 
-        lblTableText.setText("Turno: " + game.getPlayers()[1].getName() + "(Jugador " + game.getPlayers()[1].getNumPlayer() + ")");
-        lblFiguresText.setText("Ficha disponible para " + game.getPlayers()[0].getName() + " (Jugador " + game.getPlayers()[0].getNumPlayer() + ")");
+        Player enTurno = game.getJugadorActual();
+        Player rival = game.getJugadorRival();
 
-        if (game.getPlayers()[0].isTurno()) {
-            lblTableText.setText("Turno: " + game.getPlayers()[0].getName() + "(Jugador " + game.getPlayers()[0].getNumPlayer() + ")");
-            lblFiguresText.setText("Ficha disponible para " + game.getPlayers()[1].getName() + " (Jugador " + game.getPlayers()[1].getNumPlayer() + ")");
+        lblTableText.setText("Turno: " + enTurno.getName() + " (Jugador " + enTurno.getNumPlayer() + ")");
+
+        if (game.getpSelected() == null) {
+            //fase de seleccion: elige el rival, no el jugador en turno
+            lblFiguresText.setText(rival.getName() +" (Jugador "+ rival.getNumPlayer() + ")" + " elija la ficha para " + enTurno.getName() + " (Jugador " + enTurno.getNumPlayer() + ")");
+        } else {
+            //fase de colocacion: el jugador en turno ubica la ficha indicada
+            lblFiguresText.setText(enTurno.getName() + " (Jugador " + enTurno.getNumPlayer() + ")" + " coloque la ficha que le indico su rival");
         }
 
     }
