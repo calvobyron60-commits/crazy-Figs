@@ -1,8 +1,57 @@
-#                          Readme proyecto TABLE-FIGS
+# Table-Figs
 
-Para iniciar el proyecto correctamente sin errores primero se debe agregar las librerias integradas en el proyecto la primera es una libreria externa llamata `'flatlaf'` se añade al precionar click derecho sobre la carpeta librearies en netbeans ubucada justo debajo de la carpeta llamada *test packages* luego selecciona `ADD JAR\FOLDER...` y en el buscador de archivos que se muestra debera dirigirse a la ubicacion del proyecto TABLE-FIGS y alli dentro habra una carpeta llamada tambien libraries  junto con carpetas como *src* o *buil* sin embargo dentro de la carpeta libraries es donde se encuentra el archivo o libreria de `flatlaf` . la otra libreria `Absolute Layout` esta en el mismo netbeans y su agregacion es similar a la otra debera dirigirse a la carpeta de libraries dentro del src en netbeans de nuevo click derecho sobre libraries y en este caso seleccione `ADD Library` deberia de mostrarse como de las primeras opciones en librerias por el nombre de $Albosute Layout$ luego de esto si no se muestran las librerias aplicar clean and build a netbeans y Absolutre Layout suele agregarse despues de reiniciar el IDE de netbeans 
+Juego de mesa de escritorio para 2 jugadores, desarrollado en **Java Swing** sobre NetBeans como
+proyecto de **Programación I** (UTN). Se juega en un tablero de **4×4**, con 16 fichas que
+combinan 4 atributos (tamaño, color, forma y agujero). La mecánica central es que **el rival
+elige qué ficha debe colocar el jugador en turno**, no la elige uno mismo.
 
-Otra cosa a revisar es la version con la que se corre el proyecto click derecho sobre el proyecto
-`properties\Libraries en el apartado izquierdo\ y en java plataform` debe estar usando JDK 23 de lo contrario tendra errores de compatibilidad abajo tambien se mostraran las librerias agregadas si no se muestra alguna de las que ya se mencionaron anterior mente debera intentar agregarla de nuevo para correr el programa correctamente.
+> [!IMPORTANT]
+> Antes de correr el proyecto hay que agregar dos librerías en NetBeans o el proyecto no
+> compila:
+>
+> 1. **FlatLaf** (externa): clic derecho sobre la carpeta **Libraries** (debajo de *Test
+>    Packages*) → **Add JAR/Folder...** → seleccionar el `.jar` de FlatLaf dentro de la carpeta
+>    `Libraries/` del proyecto (junto a `src` y `build`).
+> 2. **AbsoluteLayout** (viene con NetBeans): clic derecho sobre **Libraries** → **Add
+>    Library...** → buscar `AbsoluteLayout` en la lista.
+>
+> Si alguna de las dos no aparece después de agregarla, correr **Clean and Build**; si sigue sin
+> aparecer, reiniciar NetBeans (AbsoluteLayout suele activarse recién después de reiniciar el
+> IDE).
 
+## Requisitos
 
+| Requisito | Detalle |
+|---|---|
+| JDK | **23** (Project → Properties → Libraries → *Java Platform*) |
+| IDE | NetBeans, con las librerías del paso anterior agregadas |
+
+Si el *Java Platform* del proyecto no está en JDK 23, el proyecto da errores de compatibilidad al
+compilar.
+
+## Librerías utilizadas
+
+### FlatLaf
+- **Qué es:** una librería de *Look & Feel* para Swing que reemplaza la apariencia por defecto
+  (Metal/Nimbus) por un tema plano y moderno.
+- **Para qué se usa acá:** aplica el tema oscuro `FlatDarkLaf` a toda la interfaz del juego, una
+  sola vez, al arrancar la aplicación:
+  ```java
+  com.formdev.flatlaf.FlatDarkLaf.setup();
+  ```
+- **Ventaja de usarla:** da una interfaz oscura y consistente en todas las ventanas (tablero y
+  diálogo de nombres) sin tener que programar un *Look & Feel* propio ni estilizar cada
+  componente Swing a mano.
+
+### AbsoluteLayout
+- **Qué es:** el administrador de diseño de NetBeans que ubica cada componente por coordenadas
+  fijas (x, y, ancho, alto) en vez de organizarlos en filas/columnas como otros *layouts*.
+- **Para qué se usa acá:** además de diseñar visualmente el tablero y la bandeja de fichas en el
+  editor de NetBeans, se usa en tiempo de ejecución para centrar cada ficha dentro de su casilla
+  al soltarla y para devolverla a su posición original al reiniciar la partida:
+  ```java
+  contenedor.add(ficha, new org.netbeans.lib.awtextra.AbsoluteConstraints(x, y, w, h));
+  ```
+- **Ventaja de usarla:** da control exacto sobre la posición en píxeles de cada ficha, algo que
+  layouts como `BorderLayout` o `GridLayout` no permiten y que es indispensable para que el
+  arrastrar-y-soltar (*drag and drop*) de las fichas funcione sobre el tablero.
