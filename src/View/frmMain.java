@@ -162,22 +162,23 @@ public class frmMain extends javax.swing.JFrame {
         LblSquareCyanBigSolid = new javax.swing.JLabel();
         LblSquareCyanBigHollow = new javax.swing.JLabel();
         LblSquareCyanSmallSolid = new javax.swing.JLabel();
-        PnlTable1A = new javax.swing.JPanel();
-        PnlTable1B = new javax.swing.JPanel();
-        PnlTable1C = new javax.swing.JPanel();
-        PnlTable1D = new javax.swing.JPanel();
-        PnlTable2A = new javax.swing.JPanel();
-        PnlTable2B = new javax.swing.JPanel();
+        jPanel2 = new javax.swing.JPanel();
         PnlTable2C = new javax.swing.JPanel();
-        PnlTable2D = new javax.swing.JPanel();
+        PnlTable1A = new javax.swing.JPanel();
+        PnlTable1C = new javax.swing.JPanel();
+        PnlTable1B = new javax.swing.JPanel();
+        PnlTable2B = new javax.swing.JPanel();
+        PnlTable2A = new javax.swing.JPanel();
         PnlTable3A = new javax.swing.JPanel();
         PnlTable4A = new javax.swing.JPanel();
-        PnlTable3B = new javax.swing.JPanel();
-        PnlTable3C = new javax.swing.JPanel();
-        PnlTable3D = new javax.swing.JPanel();
         PnlTable4B = new javax.swing.JPanel();
+        PnlTable3B = new javax.swing.JPanel();
         PnlTable4C = new javax.swing.JPanel();
+        PnlTable3C = new javax.swing.JPanel();
         PnlTable4D = new javax.swing.JPanel();
+        PnlTable3D = new javax.swing.JPanel();
+        PnlTable2D = new javax.swing.JPanel();
+        PnlTable1D = new javax.swing.JPanel();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         mntIniciar = new javax.swing.JMenuItem();
@@ -189,29 +190,34 @@ public class frmMain extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jPanel1.setBackground(new java.awt.Color(7, 3, 0));
+        jPanel1.setBackground(new java.awt.Color(153, 203, 216));
 
+        jTextArea1.setBackground(new java.awt.Color(106, 114, 169));
         jTextArea1.setColumns(20);
         jTextArea1.setRows(5);
         jTextArea1.setText("Seleccione en el tablero la casilla donde desea colocar la ficha \nindiada por su oponente.");
         jScrollPane1.setViewportView(jTextArea1);
 
+        BtnSalir.setBackground(new java.awt.Color(81, 126, 145));
         BtnSalir.setFont(new java.awt.Font("CaskaydiaCove NF", 0, 18)); // NOI18N
+        BtnSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/SalirImg.png"))); // NOI18N
         BtnSalir.setText("Salir");
         BtnSalir.addActionListener(this::BtnSalirActionPerformed);
 
         lblFiguresText.setBackground(new java.awt.Color(35, 8, 0));
         lblFiguresText.setFont(new java.awt.Font("CaskaydiaCove NF", 0, 14)); // NOI18N
+        lblFiguresText.setForeground(new java.awt.Color(7, 82, 158));
         lblFiguresText.setText("Name Player");
 
         lblTableText.setFont(new java.awt.Font("CaskaydiaCove NF", 0, 18)); // NOI18N
-        lblTableText.setForeground(new java.awt.Color(51, 153, 255));
+        lblTableText.setForeground(new java.awt.Color(7, 82, 158));
         lblTableText.setText("Name Player");
 
+        jPanel4.setBackground(new java.awt.Color(148, 207, 248));
         jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         LblFiguresTbl.setText("Tablero");
-        jPanel4.add(LblFiguresTbl, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 539, -1, -1));
+        jPanel4.add(LblFiguresTbl, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 580, -1, -1));
 
         LblCircleOrangeSmallHollow.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/HoleCircle.png"))); // NOI18N
         jPanel4.add(LblCircleOrangeSmallHollow, new org.netbeans.lib.awtextra.AbsoluteConstraints(1060, 30, 66, -1));
@@ -261,95 +267,7 @@ public class frmMain extends javax.swing.JFrame {
         LblSquareCyanSmallSolid.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/PlaneFrameColor.png"))); // NOI18N
         jPanel4.add(LblSquareCyanSmallSolid, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 240, -1, -1));
 
-        PnlTable1A.setBackground(new java.awt.Color(0, 51, 51));
-
-        javax.swing.GroupLayout PnlTable1ALayout = new javax.swing.GroupLayout(PnlTable1A);
-        PnlTable1A.setLayout(PnlTable1ALayout);
-        PnlTable1ALayout.setHorizontalGroup(
-            PnlTable1ALayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
-        PnlTable1ALayout.setVerticalGroup(
-            PnlTable1ALayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
-
-        jPanel4.add(PnlTable1A, new org.netbeans.lib.awtextra.AbsoluteConstraints(75, 16, -1, -1));
-
-        PnlTable1B.setBackground(new java.awt.Color(0, 51, 51));
-
-        javax.swing.GroupLayout PnlTable1BLayout = new javax.swing.GroupLayout(PnlTable1B);
-        PnlTable1B.setLayout(PnlTable1BLayout);
-        PnlTable1BLayout.setHorizontalGroup(
-            PnlTable1BLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
-        PnlTable1BLayout.setVerticalGroup(
-            PnlTable1BLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
-
-        jPanel4.add(PnlTable1B, new org.netbeans.lib.awtextra.AbsoluteConstraints(187, 16, -1, -1));
-
-        PnlTable1C.setBackground(new java.awt.Color(0, 51, 51));
-
-        javax.swing.GroupLayout PnlTable1CLayout = new javax.swing.GroupLayout(PnlTable1C);
-        PnlTable1C.setLayout(PnlTable1CLayout);
-        PnlTable1CLayout.setHorizontalGroup(
-            PnlTable1CLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
-        PnlTable1CLayout.setVerticalGroup(
-            PnlTable1CLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
-
-        jPanel4.add(PnlTable1C, new org.netbeans.lib.awtextra.AbsoluteConstraints(299, 16, -1, -1));
-
-        PnlTable1D.setBackground(new java.awt.Color(0, 51, 51));
-
-        javax.swing.GroupLayout PnlTable1DLayout = new javax.swing.GroupLayout(PnlTable1D);
-        PnlTable1D.setLayout(PnlTable1DLayout);
-        PnlTable1DLayout.setHorizontalGroup(
-            PnlTable1DLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
-        PnlTable1DLayout.setVerticalGroup(
-            PnlTable1DLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
-
-        jPanel4.add(PnlTable1D, new org.netbeans.lib.awtextra.AbsoluteConstraints(411, 16, -1, -1));
-
-        PnlTable2A.setBackground(new java.awt.Color(0, 51, 51));
-
-        javax.swing.GroupLayout PnlTable2ALayout = new javax.swing.GroupLayout(PnlTable2A);
-        PnlTable2A.setLayout(PnlTable2ALayout);
-        PnlTable2ALayout.setHorizontalGroup(
-            PnlTable2ALayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
-        PnlTable2ALayout.setVerticalGroup(
-            PnlTable2ALayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
-
-        jPanel4.add(PnlTable2A, new org.netbeans.lib.awtextra.AbsoluteConstraints(75, 128, -1, -1));
-
-        PnlTable2B.setBackground(new java.awt.Color(0, 51, 51));
-
-        javax.swing.GroupLayout PnlTable2BLayout = new javax.swing.GroupLayout(PnlTable2B);
-        PnlTable2B.setLayout(PnlTable2BLayout);
-        PnlTable2BLayout.setHorizontalGroup(
-            PnlTable2BLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
-        PnlTable2BLayout.setVerticalGroup(
-            PnlTable2BLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
-
-        jPanel4.add(PnlTable2B, new org.netbeans.lib.awtextra.AbsoluteConstraints(187, 128, -1, -1));
+        jPanel2.setBackground(new java.awt.Color(0, 102, 102));
 
         PnlTable2C.setBackground(new java.awt.Color(0, 51, 51));
 
@@ -364,24 +282,72 @@ public class frmMain extends javax.swing.JFrame {
             .addGap(0, 100, Short.MAX_VALUE)
         );
 
-        jPanel4.add(PnlTable2C, new org.netbeans.lib.awtextra.AbsoluteConstraints(299, 128, -1, -1));
+        PnlTable1A.setBackground(new java.awt.Color(24, 87, 77));
 
-        PnlTable2D.setBackground(new java.awt.Color(0, 51, 51));
-
-        javax.swing.GroupLayout PnlTable2DLayout = new javax.swing.GroupLayout(PnlTable2D);
-        PnlTable2D.setLayout(PnlTable2DLayout);
-        PnlTable2DLayout.setHorizontalGroup(
-            PnlTable2DLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        javax.swing.GroupLayout PnlTable1ALayout = new javax.swing.GroupLayout(PnlTable1A);
+        PnlTable1A.setLayout(PnlTable1ALayout);
+        PnlTable1ALayout.setHorizontalGroup(
+            PnlTable1ALayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 100, Short.MAX_VALUE)
         );
-        PnlTable2DLayout.setVerticalGroup(
-            PnlTable2DLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        PnlTable1ALayout.setVerticalGroup(
+            PnlTable1ALayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 100, Short.MAX_VALUE)
         );
 
-        jPanel4.add(PnlTable2D, new org.netbeans.lib.awtextra.AbsoluteConstraints(411, 128, -1, -1));
+        PnlTable1C.setBackground(new java.awt.Color(24, 87, 77));
 
-        PnlTable3A.setBackground(new java.awt.Color(0, 51, 51));
+        javax.swing.GroupLayout PnlTable1CLayout = new javax.swing.GroupLayout(PnlTable1C);
+        PnlTable1C.setLayout(PnlTable1CLayout);
+        PnlTable1CLayout.setHorizontalGroup(
+            PnlTable1CLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
+        PnlTable1CLayout.setVerticalGroup(
+            PnlTable1CLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
+
+        PnlTable1B.setBackground(new java.awt.Color(49, 119, 116));
+
+        javax.swing.GroupLayout PnlTable1BLayout = new javax.swing.GroupLayout(PnlTable1B);
+        PnlTable1B.setLayout(PnlTable1BLayout);
+        PnlTable1BLayout.setHorizontalGroup(
+            PnlTable1BLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
+        PnlTable1BLayout.setVerticalGroup(
+            PnlTable1BLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
+
+        PnlTable2B.setBackground(new java.awt.Color(24, 87, 77));
+
+        javax.swing.GroupLayout PnlTable2BLayout = new javax.swing.GroupLayout(PnlTable2B);
+        PnlTable2B.setLayout(PnlTable2BLayout);
+        PnlTable2BLayout.setHorizontalGroup(
+            PnlTable2BLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
+        PnlTable2BLayout.setVerticalGroup(
+            PnlTable2BLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
+
+        PnlTable2A.setBackground(new java.awt.Color(0, 51, 51));
+
+        javax.swing.GroupLayout PnlTable2ALayout = new javax.swing.GroupLayout(PnlTable2A);
+        PnlTable2A.setLayout(PnlTable2ALayout);
+        PnlTable2ALayout.setHorizontalGroup(
+            PnlTable2ALayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
+        PnlTable2ALayout.setVerticalGroup(
+            PnlTable2ALayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
+
+        PnlTable3A.setBackground(new java.awt.Color(24, 87, 77));
 
         javax.swing.GroupLayout PnlTable3ALayout = new javax.swing.GroupLayout(PnlTable3A);
         PnlTable3A.setLayout(PnlTable3ALayout);
@@ -393,8 +359,6 @@ public class frmMain extends javax.swing.JFrame {
             PnlTable3ALayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 100, Short.MAX_VALUE)
         );
-
-        jPanel4.add(PnlTable3A, new org.netbeans.lib.awtextra.AbsoluteConstraints(75, 240, -1, -1));
 
         PnlTable4A.setBackground(new java.awt.Color(0, 51, 51));
 
@@ -409,7 +373,18 @@ public class frmMain extends javax.swing.JFrame {
             .addGap(0, 100, Short.MAX_VALUE)
         );
 
-        jPanel4.add(PnlTable4A, new org.netbeans.lib.awtextra.AbsoluteConstraints(75, 352, -1, -1));
+        PnlTable4B.setBackground(new java.awt.Color(24, 87, 77));
+
+        javax.swing.GroupLayout PnlTable4BLayout = new javax.swing.GroupLayout(PnlTable4B);
+        PnlTable4B.setLayout(PnlTable4BLayout);
+        PnlTable4BLayout.setHorizontalGroup(
+            PnlTable4BLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
+        PnlTable4BLayout.setVerticalGroup(
+            PnlTable4BLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
 
         PnlTable3B.setBackground(new java.awt.Color(0, 51, 51));
 
@@ -424,9 +399,20 @@ public class frmMain extends javax.swing.JFrame {
             .addGap(0, 100, Short.MAX_VALUE)
         );
 
-        jPanel4.add(PnlTable3B, new org.netbeans.lib.awtextra.AbsoluteConstraints(187, 240, -1, -1));
+        PnlTable4C.setBackground(new java.awt.Color(0, 51, 51));
 
-        PnlTable3C.setBackground(new java.awt.Color(0, 51, 51));
+        javax.swing.GroupLayout PnlTable4CLayout = new javax.swing.GroupLayout(PnlTable4C);
+        PnlTable4C.setLayout(PnlTable4CLayout);
+        PnlTable4CLayout.setHorizontalGroup(
+            PnlTable4CLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
+        PnlTable4CLayout.setVerticalGroup(
+            PnlTable4CLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
+
+        PnlTable3C.setBackground(new java.awt.Color(24, 87, 77));
 
         javax.swing.GroupLayout PnlTable3CLayout = new javax.swing.GroupLayout(PnlTable3C);
         PnlTable3C.setLayout(PnlTable3CLayout);
@@ -439,7 +425,18 @@ public class frmMain extends javax.swing.JFrame {
             .addGap(0, 100, Short.MAX_VALUE)
         );
 
-        jPanel4.add(PnlTable3C, new org.netbeans.lib.awtextra.AbsoluteConstraints(299, 240, -1, -1));
+        PnlTable4D.setBackground(new java.awt.Color(24, 87, 77));
+
+        javax.swing.GroupLayout PnlTable4DLayout = new javax.swing.GroupLayout(PnlTable4D);
+        PnlTable4D.setLayout(PnlTable4DLayout);
+        PnlTable4DLayout.setHorizontalGroup(
+            PnlTable4DLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
+        PnlTable4DLayout.setVerticalGroup(
+            PnlTable4DLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
 
         PnlTable3D.setBackground(new java.awt.Color(0, 51, 51));
 
@@ -454,90 +451,132 @@ public class frmMain extends javax.swing.JFrame {
             .addGap(0, 100, Short.MAX_VALUE)
         );
 
-        jPanel4.add(PnlTable3D, new org.netbeans.lib.awtextra.AbsoluteConstraints(411, 240, -1, -1));
+        PnlTable2D.setBackground(new java.awt.Color(24, 87, 77));
 
-        PnlTable4B.setBackground(new java.awt.Color(0, 51, 51));
-
-        javax.swing.GroupLayout PnlTable4BLayout = new javax.swing.GroupLayout(PnlTable4B);
-        PnlTable4B.setLayout(PnlTable4BLayout);
-        PnlTable4BLayout.setHorizontalGroup(
-            PnlTable4BLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        javax.swing.GroupLayout PnlTable2DLayout = new javax.swing.GroupLayout(PnlTable2D);
+        PnlTable2D.setLayout(PnlTable2DLayout);
+        PnlTable2DLayout.setHorizontalGroup(
+            PnlTable2DLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 100, Short.MAX_VALUE)
         );
-        PnlTable4BLayout.setVerticalGroup(
-            PnlTable4BLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
-
-        jPanel4.add(PnlTable4B, new org.netbeans.lib.awtextra.AbsoluteConstraints(187, 352, -1, -1));
-
-        PnlTable4C.setBackground(new java.awt.Color(0, 51, 51));
-
-        javax.swing.GroupLayout PnlTable4CLayout = new javax.swing.GroupLayout(PnlTable4C);
-        PnlTable4C.setLayout(PnlTable4CLayout);
-        PnlTable4CLayout.setHorizontalGroup(
-            PnlTable4CLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
-        PnlTable4CLayout.setVerticalGroup(
-            PnlTable4CLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        PnlTable2DLayout.setVerticalGroup(
+            PnlTable2DLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 100, Short.MAX_VALUE)
         );
 
-        jPanel4.add(PnlTable4C, new org.netbeans.lib.awtextra.AbsoluteConstraints(299, 352, -1, -1));
+        PnlTable1D.setBackground(new java.awt.Color(0, 51, 51));
 
-        PnlTable4D.setBackground(new java.awt.Color(0, 51, 51));
-
-        javax.swing.GroupLayout PnlTable4DLayout = new javax.swing.GroupLayout(PnlTable4D);
-        PnlTable4D.setLayout(PnlTable4DLayout);
-        PnlTable4DLayout.setHorizontalGroup(
-            PnlTable4DLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        javax.swing.GroupLayout PnlTable1DLayout = new javax.swing.GroupLayout(PnlTable1D);
+        PnlTable1D.setLayout(PnlTable1DLayout);
+        PnlTable1DLayout.setHorizontalGroup(
+            PnlTable1DLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 100, Short.MAX_VALUE)
         );
-        PnlTable4DLayout.setVerticalGroup(
-            PnlTable4DLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        PnlTable1DLayout.setVerticalGroup(
+            PnlTable1DLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 100, Short.MAX_VALUE)
         );
 
-        jPanel4.add(PnlTable4D, new org.netbeans.lib.awtextra.AbsoluteConstraints(411, 352, -1, -1));
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addGap(41, 41, 41)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(PnlTable1A, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable2A, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable3A, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable4A, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(PnlTable1B, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable2B, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable3B, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable4B, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, Short.MAX_VALUE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(PnlTable1C, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable2C, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable3C, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable4C, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(PnlTable1D, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable2D, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable3D, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable4D, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(35, 35, 35))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addContainerGap(28, Short.MAX_VALUE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(PnlTable1A, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable1B, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable1C, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable1D, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(PnlTable2A, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable2B, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable2C, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable2D, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(20, 20, 20)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(PnlTable3A, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable3B, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable3C, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable3D, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(PnlTable4A, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable4B, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable4C, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(PnlTable4D, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(26, 26, 26))
+        );
+
+        jPanel4.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 12, 530, 510));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(30, 30, 30)
-                        .addComponent(lblTableText, javax.swing.GroupLayout.PREFERRED_SIZE, 395, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(135, 135, 135)
-                        .addComponent(lblFiguresText, javax.swing.GroupLayout.PREFERRED_SIZE, 571, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 1162, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(59, 59, 59)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 586, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(104, 104, 104)
+                .addComponent(BtnSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(46, 46, 46)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 586, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(74, 74, 74)
+                .addComponent(lblTableText, javax.swing.GroupLayout.PREFERRED_SIZE, 395, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(BtnSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(100, 100, 100))
+                .addComponent(lblFiguresText, javax.swing.GroupLayout.PREFERRED_SIZE, 547, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(16, 16, 16))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGap(0, 22, Short.MAX_VALUE)
+                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 1273, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(9, 9, 9)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblFiguresText, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblTableText))
+                .addGap(18, 18, 18)
+                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 667, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(20, 20, 20)
-                        .addComponent(lblTableText))
+                        .addGap(48, 48, 48)
+                        .addComponent(BtnSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(lblFiguresText, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(18, 18, 18)
-                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(BtnSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(16, 16, 16))
+                        .addGap(27, 27, 27)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(71, Short.MAX_VALUE))
         );
 
         jMenu1.setText("Juego");
@@ -578,13 +617,14 @@ public class frmMain extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();
@@ -602,10 +642,6 @@ public class frmMain extends javax.swing.JFrame {
                                              3 - Jeremy""", "Acerca de...", JOptionPane.INFORMATION_MESSAGE, icon);
 
     }//GEN-LAST:event_jMenu3MouseClicked
-
-    private void BtnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSalirActionPerformed
-        this.dispose();
-    }//GEN-LAST:event_BtnSalirActionPerformed
 
     private void mntIniciarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mntIniciarActionPerformed
         dlgGameName dGameName = new dlgGameName(this, true, game);
@@ -784,6 +820,10 @@ public class frmMain extends javax.swing.JFrame {
       abortarJuego();
     }//GEN-LAST:event_mntAbortarActionPerformed
 
+    private void BtnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSalirActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_BtnSalirActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -874,6 +914,7 @@ public class frmMain extends javax.swing.JFrame {
     private javax.swing.JMenu jMenu3;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextArea jTextArea1;

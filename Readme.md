@@ -1,0 +1,8 @@
+#                          Readme proyecto TABLE-FIGS
+
+Para iniciar el proyecto correctamente sin errores primero se debe agregar las librerias integradas en el proyecto la primera es una libreria externa llamata `'flatlaf'` se añade al precionar click derecho sobre la carpeta librearies en netbeans ubucada justo debajo de la carpeta llamada *test packages* luego selecciona `ADD JAR\FOLDER...` y en el buscador de archivos que se muestra debera dirigirse a la ubicacion del proyecto TABLE-FIGS y alli dentro habra una carpeta llamada tambien libraries  junto con carpetas como *src* o *buil* sin embargo dentro de la carpeta libraries es donde se encuentra el archivo o libreria de `flatlaf` . la otra libreria `Absolute Layout` esta en el mismo netbeans y su agregacion es similar a la otra debera dirigirse a la carpeta de libraries dentro del src en netbeans de nuevo click derecho sobre libraries y en este caso seleccione `ADD Library` deberia de mostrarse como de las primeras opciones en librerias por el nombre de $Albosute Layout$ luego de esto si no se muestran las librerias aplicar clean and build a netbeans y Absolutre Layout suele agregarse despues de reiniciar el IDE de netbeans 
+
+Otra cosa a revisar es la version con la que se corre el proyecto click derecho sobre el proyecto
+`properties\Libraries en el apartado izquierdo\ y en java plataform` debe estar usando JDK 23 de lo contrario tendra errores de compatibilidad abajo tambien se mostraran las librerias agregadas si no se muestra alguna de las que ya se mencionaron anterior mente debera intentar agregarla de nuevo para correr el programa correctamente.
+
+
