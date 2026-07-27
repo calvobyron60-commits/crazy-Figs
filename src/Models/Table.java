@@ -210,4 +210,85 @@ public class Table {
     // === FIN CODIGO AGREGADO =========================
     // Fin cambios matriz de fichas
 
+    // Cambios verificar ganador [se agregan los metodos que revisan fila, columna y diagonales para detectar 4 fichas con un atributo en comun]
+    /**
+     * Revisa si las 4 fichas de una linea (fila, columna o diagonal)
+     * comparten al menos una caracteristica. Si alguna casilla de la linea
+     * todavia esta vacia, esa linea no puede ser ganadora todavia.
+     *
+     * @param linea las 4 fichas de una fila, columna o diagonal
+     * @return true si las 4 fichas comparten tamano, color, forma o agujero
+     */
+    private boolean lineaGanadora(Piece[] linea) {
+        for (Piece ficha : linea) {
+            if (ficha == null) {
+                return false;
+            }
+        }
+
+        boolean mismoTamano = true;
+        boolean mismoColor = true;
+        boolean mismaForma = true;
+        boolean mismoAgujero = true;
+
+        for (int i = 1; i < linea.length; i++) {
+            mismoTamano &= linea[0].getSize().equals(linea[i].getSize());
+            mismoColor &= linea[0].getColor().equals(linea[i].getColor());
+            mismaForma &= linea[0].getForma().equals(linea[i].getForma());
+            mismoAgujero &= linea[0].isAgujero() == linea[i].isAgujero();
+        }
+
+        return mismoTamano || mismoColor || mismaForma || mismoAgujero;
+    }
+
+    /**
+     * Verifica si la ultima ficha colocada en (fila, columna) completo una
+     * linea ganadora. Solo hace falta revisar la fila, la columna y las
+     * diagonales que pasan por esa casilla: cualquier otra linea no pudo
+     * cambiar de estado en esta jugada.
+     *
+     * @param fila fila de la ultima ficha colocada (0 a 3)
+     * @param columna columna de la ultima ficha colocada (0 a 3)
+     * @return true si esa jugada completo una fila, columna o diagonal
+     * ganadora
+     */
+    public boolean hayGanador(int fila, int columna) {
+
+        Piece[] filaCompleta = casillas[fila];
+
+        Piece[] columnaCompleta = new Piece[4];
+        for (int i = 0; i < 4; i++) {
+            columnaCompleta[i] = casillas[i][columna];
+        }
+
+        if (lineaGanadora(filaCompleta) || lineaGanadora(columnaCompleta)) {
+            return true;
+        }
+
+        //diagonal principal: solo se revisa si la casilla esta sobre ella
+        if (fila == columna) {
+            Piece[] diagonalPrincipal = new Piece[4];
+            for (int i = 0; i < 4; i++) {
+                diagonalPrincipal[i] = casillas[i][i];
+            }
+            if (lineaGanadora(diagonalPrincipal)) {
+                return true;
+            }
+        }
+
+        //diagonal secundaria: solo se revisa si la casilla esta sobre ella
+        if (fila + columna == 3) {
+            Piece[] diagonalSecundaria = new Piece[4];
+            for (int i = 0; i < 4; i++) {
+                diagonalSecundaria[i] = casillas[i][3 - i];
+            }
+            if (lineaGanadora(diagonalSecundaria)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+    // Fin cambios verificar ganador
+
 }

@@ -13,6 +13,9 @@ public class Game {
     private Player[] players = {new Player(), new Player()};
     private Table table;
     private boolean iniciado = false;
+    // Cambios estado de fin de partida [bandera separada de "iniciado" para bloquear el tablero cuando la partida ya termino en victoria o empate]
+    private boolean terminado = false;
+    // Fin cambios estado de fin de partida
     //ficha que el rival eligio para que la coloque el jugador en turno.
     //Si es null todavia no se eligio ninguna (fase de seleccion).
     private Piece pSelected;
@@ -53,6 +56,16 @@ public class Game {
         this.iniciado = iniciado;
     }
     // === FIN CODIGO AGREGADO ===
+
+    // Cambios getters/setters terminado [acceso a la bandera de fin de partida]
+    public boolean isTerminado() {
+        return terminado;
+    }
+
+    public void setTerminado(boolean terminado) {
+        this.terminado = terminado;
+    }
+    // Fin cambios getters/setters terminado
 
     public void crearFichas() {
 
@@ -145,6 +158,12 @@ public class Game {
         if (!iniciado) {
             throw new PieceSelectedDifferentException("Debe iniciar el juego antes de elegir una ficha.");
         }
+
+        // Cambios bloqueo tras fin de partida [no se puede elegir una ficha si la partida ya termino en victoria o empate]
+        if (terminado) {
+            throw new PieceSelectedDifferentException("La partida ya finalizo. Use Reiniciar o Abortar para jugar de nuevo.");
+        }
+        // Fin cambios bloqueo tras fin de partida
 
         if (p == null) {
             throw new PieceSelectedDifferentException("La ficha indicada no existe.");

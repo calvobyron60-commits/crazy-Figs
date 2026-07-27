@@ -8,6 +8,9 @@ import Models.Game;
 // Cambios import Piece [se agrega el import para poder recibir la ficha real como parametro]
 import Models.Piece;
 // Fin cambios import Piece
+// Cambios import Player [se agrega para poder identificar al ganador de la partida]
+import Models.Player;
+// Fin cambios import Player
 import View.frmMain;
 import java.awt.Component;
 import java.awt.Point;
@@ -211,10 +214,31 @@ public class DragAndDropUtil {
 
                         encajo = true;
 
-                        //el turno cambia recien ahora, cuando la ficha ya quedo
-                        //colocada en el tablero
-                        game.pasarturno();
-                        vista.SetTableTitleText();
+                        // Cambios nueva regla de puntaje [ya no se termina la partida al primer ganador: cada combinacion completada suma un punto y el juego sigue hasta la ficha 16]
+                        //si esta jugada completo una fila, columna o diagonal con
+                        //un atributo en comun, quien la coloco suma un punto,
+                        //pero la partida sigue igual
+                        if (game.getTable().hayGanador(fila, columna)) {
+                            Player anotador = piece.getPlayerPlaced();
+                            anotador.setPuntos(anotador.getPuntos() + 1);
+                        }
+
+                        //se actualiza el marcador visible despues de cada ficha
+                        //colocada, a partir de la primera
+                        vista.actualizarContador();
+
+                        if (game.getTable().estaCompleta()) {
+                            //se coloco la ficha numero 16: recien aqui termina
+                            //la partida, y gana quien haya sumado mas puntos
+                            game.setTerminado(true);
+                            vista.mostrarFinDePartida();
+                        } else {
+                            //el turno cambia recien ahora, cuando la ficha ya quedo
+                            //colocada en el tablero
+                            game.pasarturno();
+                            vista.SetTableTitleText();
+                        }
+                        // Fin cambios nueva regla de puntaje
 
                         break;
                     }

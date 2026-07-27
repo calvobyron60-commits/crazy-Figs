@@ -26,9 +26,9 @@ import javax.swing.JOptionPane;
  */
 public class frmMain extends javax.swing.JFrame {
 
-    //private Player plyOne;
-    //private Player plyTwo;
-    int contWinner = 0;
+    // Cambios ultimo ganador [se reemplaza contWinner, que nunca se actualizaba, por el nombre real del ultimo ganador]
+    private String ultimoGanador = null;
+    // Fin cambios ultimo ganador
     private Game game = new Game();
     private final Component[] Panels = new Component[16];
     private final int[] tableroStatus = new int[16];
@@ -781,6 +781,14 @@ public class frmMain extends javax.swing.JFrame {
         //no queda ninguna ficha pendiente de colocar
         game.setpSelected(null);
 
+        // Cambios reiniciar fin de partida [una partida terminada (ganada o empatada) vuelve a quedar jugable al limpiar el tablero]
+        game.setTerminado(false);
+        // Fin cambios reiniciar fin de partida
+
+        // Cambios limpiar contador [el marcador de puntos se limpia junto con el resto del tablero]
+        txtAreaContador.setText("");
+        // Fin cambios limpiar contador
+
         //se libera el control visual de las casillas del tablero
         for (int i = 0; i < tableroStatus.length; i++) {
             tableroStatus[i] = 0;
@@ -842,13 +850,14 @@ public class frmMain extends javax.swing.JFrame {
 
     public void mostrarUltimoGanador() {
 
-        if (contWinner == 1) {
+        // Cambios ultimo ganador [se usa el campo ultimoGanador en vez de la comparacion contWinner == 1, que nunca cambiaba de valor]
+        if (ultimoGanador != null) {
             ImageIcon icon1 = new ImageIcon(getClass().getResource("/img/iconLastWinner.png"));
-            String lastWinner = game.getPlayers()[0].getName(); // esta en prueba todavia
-            JOptionPane.showMessageDialog(this, "El ultimo Ganador fue " + lastWinner, "Ultimo Ganador", JOptionPane.INFORMATION_MESSAGE, icon1);
+            JOptionPane.showMessageDialog(this, "El ultimo Ganador fue " + ultimoGanador, "Ultimo Ganador", JOptionPane.INFORMATION_MESSAGE, icon1);
         } else {
-            JOptionPane.showMessageDialog(this, "todavia no hay Ganador Registrado, Debe Ganadar alguien para quedar registrado");
+            JOptionPane.showMessageDialog(this, "todavia no hay Ganador Registrado, Debe Ganar alguien para quedar registrado");
         }
+        // Fin cambios ultimo ganador
 
     }
 
@@ -880,6 +889,72 @@ public class frmMain extends javax.swing.JFrame {
         }
     }
     // Fin cambios metodo buscarPiezaSegura
+
+    // Cambios mostrar fin de partida [anuncia el ganador o el empate y deja el resultado escrito en pantalla; lo llama DragAndDropUtil justo despues de colocar la ficha numero 16]
+    /**
+     * Se llama una unica vez, justo cuando se coloca la ficha 16 (el tablero
+     * queda completo). Ya no importa quien complete una combinacion primero:
+     * el ganador es quien haya sumado mas puntos durante toda la partida; si
+     * ambos quedan con los mismos puntos, es empate.
+     */
+    public void mostrarFinDePartida() {
+
+        Player jugador1 = game.getPlayers()[0];
+        Player jugador2 = game.getPlayers()[1];
+
+        Player ganador = null;
+        if (jugador1.getPuntos() > jugador2.getPuntos()) {
+            ganador = jugador1;
+        } else if (jugador2.getPuntos() > jugador1.getPuntos()) {
+            ganador = jugador2;
+        }
+        //si los puntos quedan iguales, ganador se queda en null -> empate
+
+        if (ganador != null) {
+            ultimoGanador = ganador.getName();
+
+            lblTableText.setText("Gano " + ganador.getName() + " (Jugador " + ganador.getNumPlayer() + ")");
+            lblFiguresText.setText("Puntaje final -> " + jugador1.getName() + ": " + jugador1.getPuntos()
+                    + "   " + jugador2.getName() + ": " + jugador2.getPuntos());
+
+            JOptionPane.showMessageDialog(this,
+                    "Felicidades, " + ganador.getName() + " (Jugador " + ganador.getNumPlayer() + ") gano la partida "
+                    + "con " + ganador.getPuntos() + " punto(s)!",
+                    "Fin del juego", JOptionPane.INFORMATION_MESSAGE);
+        } else {
+            lblTableText.setText("Empate");
+            lblFiguresText.setText("Puntaje final -> " + jugador1.getName() + ": " + jugador1.getPuntos()
+                    + "   " + jugador2.getName() + ": " + jugador2.getPuntos());
+
+            JOptionPane.showMessageDialog(this,
+                    "Empate: las 16 fichas quedaron colocadas y ambos jugadores sumaron "
+                    + jugador1.getPuntos() + " punto(s).",
+                    "Fin del juego", JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
+    // Fin cambios mostrar fin de partida
+
+    // Cambios contador de puntos [escribe en txtAreaContador el puntaje de cada jugador; se llama tras colocar cada ficha, a partir de la primera]
+    /**
+     * Escribe en txtAreaContador el puntaje que lleva cada jugador hasta el
+     * momento. Se llama despues de colocar cada ficha (a partir de la
+     * primera), para que el marcador se vea actualizado durante toda la
+     * partida.
+     *
+     * IMPORTANTE: txtAreaContador debe agregarse como un JTextArea desde el
+     * Diseñador grafico de NetBeans (no por codigo), con ese mismo nombre en
+     * la propiedad "Variable Name", para que este metodo compile.
+     */
+    public void actualizarContador() {
+
+        Player jugador1 = game.getPlayers()[0];
+        Player jugador2 = game.getPlayers()[1];
+
+        txtAreaContador.setText(
+                jugador1.getName() + " (Jugador 1): " + jugador1.getPuntos() + " punto(s)\n"
+                + jugador2.getName() + " (Jugador 2): " + jugador2.getPuntos() + " punto(s)");
+    }
+    // Fin cambios contador de puntos
 
     /**
      * Actualiza los textos de la pantalla segun la fase del juego: si todavia
