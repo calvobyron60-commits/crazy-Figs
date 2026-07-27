@@ -154,7 +154,7 @@ public class frmMain extends javax.swing.JFrame {
         buttonGroup3 = new javax.swing.ButtonGroup();
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTextArea1 = new javax.swing.JTextArea();
+        txtContador = new javax.swing.JTextArea();
         BtnSalir = new javax.swing.JButton();
         lblFiguresText = new javax.swing.JLabel();
         lblTableText = new javax.swing.JLabel();
@@ -206,11 +206,11 @@ public class frmMain extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(153, 203, 216));
 
-        jTextArea1.setBackground(new java.awt.Color(106, 114, 169));
-        jTextArea1.setColumns(20);
-        jTextArea1.setRows(5);
-        jTextArea1.setText("Seleccione en el tablero la casilla donde desea colocar la ficha \nindiada por su oponente.");
-        jScrollPane1.setViewportView(jTextArea1);
+        txtContador.setBackground(new java.awt.Color(106, 114, 169));
+        txtContador.setColumns(20);
+        txtContador.setRows(5);
+        txtContador.setText("Seleccione en el tablero la casilla donde desea colocar la ficha \nindiada por su oponente.");
+        jScrollPane1.setViewportView(txtContador);
 
         BtnSalir.setBackground(new java.awt.Color(81, 126, 145));
         BtnSalir.setFont(new java.awt.Font("CaskaydiaCove NF", 0, 18)); // NOI18N
@@ -1024,12 +1024,12 @@ public class frmMain extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextArea jTextArea1;
     private javax.swing.JLabel lblFiguresText;
     private javax.swing.JLabel lblTableText;
     private javax.swing.JMenuItem mntAbortar;
     private javax.swing.JMenuItem mntIniciar;
     private javax.swing.JMenuItem mntReiniciar;
     private javax.swing.JMenuItem mntUltimoGanador;
+    private javax.swing.JTextArea txtContador;
     // End of variables declaration//GEN-END:variables
 }
