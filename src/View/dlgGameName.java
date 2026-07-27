@@ -15,14 +15,15 @@ import javax.swing.JOptionPane;
  * @author byron
  */
 public class dlgGameName extends javax.swing.JDialog {
-    
+
     Game game = new Game();
     //queda en true solo si el usuario completo los datos y pulso PLAY
     private boolean confirmado = false;
-    
+    frmMain vista;
 
     /**
      * Creates new form MainPage
+     *
      * @param parent
      * @param modal
      */
@@ -32,17 +33,17 @@ public class dlgGameName extends javax.swing.JDialog {
         setLocationRelativeTo(parent);
     }
 
-        public dlgGameName(java.awt.Frame parent, boolean modal, Game game) {
+    public dlgGameName(java.awt.Frame parent, boolean modal, Game game, frmMain vista) {
         super(parent, modal);
         initComponents();
         setLocationRelativeTo(parent);
         this.game = game;
+        this.vista = vista;
     }
 
     public boolean isConfirmado() {
         return confirmado;
     }
-
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -254,9 +255,11 @@ public class dlgGameName extends javax.swing.JDialog {
         mnJuego.add(miReiniciar);
 
         miAbortarGame.setText("Abortar");
+        miAbortarGame.addActionListener(this::miAbortarGameActionPerformed);
         mnJuego.add(miAbortarGame);
 
         miUltimoGanador.setText("Ultimo Ganador");
+        miUltimoGanador.addActionListener(this::miUltimoGanadorActionPerformed);
         mnJuego.add(miUltimoGanador);
 
         mnbOptions.add(mnJuego);
@@ -293,18 +296,18 @@ public class dlgGameName extends javax.swing.JDialog {
     private void btnPlayActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPlayActionPerformed
         startGame();
     }//GEN-LAST:event_btnPlayActionPerformed
-    
+
     private void mnAcercaDeMouseClicked(java.awt.event.MouseEvent evt) {
-        
+
         ImageIcon icon = new ImageIcon(getClass().getResource("/img/acerca.png"));
         JOptionPane.showMessageDialog(null, """
                                             Table - Figs 
                                             Proyecto programado I - Programacion I 
                                             Integrantes 
-                                             1 - Byron Calvo 
-                                             2 - Daniel Contreras 
-                                             3 - Jeremy Paniagua""", "Acerca de...", JOptionPane.INFORMATION_MESSAGE, icon);
-        
+                                             1 - Byron Calvo Arana 
+                                             2 - Daniel Rosales Contreras 
+                                             3 - Jeremy Paniagua Fallas""", "Acerca de...", JOptionPane.INFORMATION_MESSAGE, icon);
+
     }
 
     private void miIniciarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miIniciarActionPerformed
@@ -323,7 +326,7 @@ public class dlgGameName extends javax.swing.JDialog {
         //player2.setName(txtSJugadorName.getText());
 
         try {
-            
+
             if (game.getPlayers()[0].getName().equals("") || game.getPlayers()[1].getName().equals("")) {
                 throw new NoNameInsert("Debe Insertar nombre de ambos jugadores");
             }
@@ -338,7 +341,7 @@ public class dlgGameName extends javax.swing.JDialog {
             game.getPlayers()[0].setTurno(true);//jugador 1 
             game.getPlayers()[1].setTurno(false);//jugador 2
         }
-        
+
         if (rbnSJugador.isSelected()) {
             game.getPlayers()[1].setTurno(true);
             game.getPlayers()[0].setTurno(false);
@@ -358,7 +361,7 @@ public class dlgGameName extends javax.swing.JDialog {
                 game.getPlayers()[1].setTurno(false);
             }
         }
-        
+
         confirmado = true;
         this.dispose();
     }
@@ -372,12 +375,16 @@ public class dlgGameName extends javax.swing.JDialog {
     }//GEN-LAST:event_mnAcercaDeMouseClicked
 */
     private void miReiniciarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miReiniciarActionPerformed
-        try {
-            throw new NotStartedGame("Juego no iniciado aun");
-        } catch (NotStartedGame e) {
-            JOptionPane.showMessageDialog(null, e, "Error", JOptionPane.ERROR_MESSAGE);
-        }
+        vista.reiniciarJuego();
     }//GEN-LAST:event_miReiniciarActionPerformed
+
+    private void miAbortarGameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miAbortarGameActionPerformed
+        vista.abortarJuego();
+    }//GEN-LAST:event_miAbortarGameActionPerformed
+
+    private void miUltimoGanadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miUltimoGanadorActionPerformed
+        vista.mostrarUltimoGanador();
+    }//GEN-LAST:event_miUltimoGanadorActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

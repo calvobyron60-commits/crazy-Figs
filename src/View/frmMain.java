@@ -9,10 +9,13 @@ import Models.Game;
 import Models.Piece;
 import Models.Player;
 import Exptions.PieceNoFindException;
+import Exptions.StartedGameException;
 // Fin cambios importar clases del puente Piece
 import Utils.DragAndDropUtil;
 import java.awt.Component;
+import java.awt.Image;
 import java.awt.Rectangle;
+import java.awt.Toolkit;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -42,6 +45,7 @@ public class frmMain extends javax.swing.JFrame {
      */
     public frmMain() {
         initComponents();
+        this.setIconImage(getIconImage());
         setLocationRelativeTo(this);
 
         Panels[0] = PnlTable1A;
@@ -89,6 +93,16 @@ public class frmMain extends javax.swing.JFrame {
 // Fin cambios puente JLabel-Piece
 
         guardarFichasYPosiciones();
+    }
+
+    @Override
+    public Image getIconImage() {
+        // Usar getClass().getResource es la forma estándar recomendada en Swing
+        java.net.URL url = getClass().getResource("/img/AppIcon.png");
+        if (url != null) {
+            return Toolkit.getDefaultToolkit().getImage(url);
+        }
+        return super.getIconImage();
     }
 
     /**
@@ -637,31 +651,19 @@ public class frmMain extends javax.swing.JFrame {
                                             Table - Figs 
                                             Proyecto programado I - Programacion I 
                                             Integrantes 
-                                             1 - Byron Calvo 
-                                             2 - Daniel Contreras 
-                                             3 - Jeremy""", "Acerca de...", JOptionPane.INFORMATION_MESSAGE, icon);
+                                             1 - Byron Calvo Arana 
+                                             2 - Daniel Rosales Contreras 
+                                             3 - Jeremy Paniagua Fallas""", "Acerca de...", JOptionPane.INFORMATION_MESSAGE, icon);
 
     }//GEN-LAST:event_jMenu3MouseClicked
 
     private void mntIniciarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mntIniciarActionPerformed
-        dlgGameName dGameName = new dlgGameName(this, true, game);
-        dGameName.setLocationRelativeTo(this);
-        dGameName.setVisible(true);
-        //al ser modal, la ejecucion sigue aqui hasta que el dialogo se cierra
-        if (dGameName.isConfirmado()) {
-            game.getPlayers()[0].setNumPlayer(1);
-            game.getPlayers()[1].setNumPlayer(2);
-            // === INICIO CODIGO AGREGADO   ===
-            // Una vez confirmados los nombres de ambos jugadores, se
-            // desbloquea el tablero para permitir colocar fichas.
-            game.setIniciado(true);
-            // === FIN CODIGO AGREGADO ===
-            //las 16 fichas ya se crearon en el constructor, antes de asociar
-            //cada JLabel con su Piece. Volver a llamar crearFichas() aqui
-            //agregaria 16 fichas repetidas a la lista.
-            // Fin cambios generar fichas
-            SetTableTitleText();
+        try {
+            IniciarGame();
+        } catch (StartedGameException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage());
         }
+
     }//GEN-LAST:event_mntIniciarActionPerformed
 
     /**
@@ -801,6 +803,44 @@ public class frmMain extends javax.swing.JFrame {
     }
 
     private void mntUltimoGanadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mntUltimoGanadorActionPerformed
+        mostrarUltimoGanador();
+    }//GEN-LAST:event_mntUltimoGanadorActionPerformed
+
+    private void mntReiniciarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mntReiniciarActionPerformed
+        reiniciarJuego();
+    }//GEN-LAST:event_mntReiniciarActionPerformed
+
+    private void mntAbortarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mntAbortarActionPerformed
+        abortarJuego();
+    }//GEN-LAST:event_mntAbortarActionPerformed
+
+    public void IniciarGame() throws StartedGameException {
+        if (!game.isIniciado()) {
+            dlgGameName dGameName = new dlgGameName(this, true, game, this);
+            dGameName.setLocationRelativeTo(this);
+            dGameName.setVisible(true);
+            //al ser modal, la ejecucion sigue aqui hasta que el dialogo se cierra
+            if (dGameName.isConfirmado()) {
+                game.getPlayers()[0].setNumPlayer(1);
+                game.getPlayers()[1].setNumPlayer(2);
+                // === INICIO CODIGO AGREGADO   ===
+                // Una vez confirmados los nombres de ambos jugadores, se
+                // desbloquea el tablero para permitir colocar fichas.
+                game.setIniciado(true);
+                // === FIN CODIGO AGREGADO ===
+                //las 16 fichas ya se crearon en el constructor, antes de asociar
+                //cada JLabel con su Piece. Volver a llamar crearFichas() aqui
+                //agregaria 16 fichas repetidas a la lista.
+                // Fin cambios generar fichas
+                SetTableTitleText();
+            }
+        } else {
+            throw new StartedGameException("No se puede iniciar el juego mientras estas en medio de una partida");
+        }
+
+    }
+
+    public void mostrarUltimoGanador() {
 
         if (contWinner == 1) {
             ImageIcon icon1 = new ImageIcon(getClass().getResource("/img/iconLastWinner.png"));
@@ -810,15 +850,7 @@ public class frmMain extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "todavia no hay Ganador Registrado, Debe Ganadar alguien para quedar registrado");
         }
 
-    }//GEN-LAST:event_mntUltimoGanadorActionPerformed
-
-    private void mntReiniciarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mntReiniciarActionPerformed
-        reiniciarJuego();
-    }//GEN-LAST:event_mntReiniciarActionPerformed
-
-    private void mntAbortarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mntAbortarActionPerformed
-      abortarJuego();
-    }//GEN-LAST:event_mntAbortarActionPerformed
+    }
 
     private void BtnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSalirActionPerformed
         this.dispose();
@@ -863,7 +895,7 @@ public class frmMain extends javax.swing.JFrame {
 
         if (game.getpSelected() == null) {
             //fase de seleccion: elige el rival, no el jugador en turno
-            lblFiguresText.setText(rival.getName() +" (Jugador "+ rival.getNumPlayer() + ")" + " elija la ficha para " + enTurno.getName() + " (Jugador " + enTurno.getNumPlayer() + ")");
+            lblFiguresText.setText(rival.getName() + " (Jugador " + rival.getNumPlayer() + ")" + " elija la ficha para " + enTurno.getName() + " (Jugador " + enTurno.getNumPlayer() + ")");
         } else {
             //fase de colocacion: el jugador en turno ubica la ficha indicada
             lblFiguresText.setText(enTurno.getName() + " (Jugador " + enTurno.getNumPlayer() + ")" + " coloque la ficha que le indico su rival");

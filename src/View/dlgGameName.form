@@ -54,11 +54,17 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Abortar"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="miAbortarGameActionPerformed"/>
+              </Events>
             </MenuItem>
             <MenuItem class="javax.swing.JMenuItem" name="miUltimoGanador">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Ultimo Ganador"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="miUltimoGanadorActionPerformed"/>
+              </Events>
             </MenuItem>
           </SubComponents>
         </Menu>
